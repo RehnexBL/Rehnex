@@ -137,3 +137,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Diagnostic workflow trigger commit: run the updater after diagnostic changes.
