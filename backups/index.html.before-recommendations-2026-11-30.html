@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en"><head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260728-01-46f354e"}');</script><script src="/_sdk/728f18890c0241e5.telemetry_sdk.js" integrity="sha512-cMy0xd29wRWs8nyV19fws/+pwQ0u98A3fewCalZ/OWXQXUwzmcx7jKUuZ511uTJlUe1gP0Undii48zuekOylMw=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rehnex — BrickLink Store</title>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/e61e3bb72e36f08d.editing_sdk.js" integrity="sha512-LNDXoyj464zjNUcR41hm7lkTLlyZduf4kBeksh2z3RHuIS1A12T54/YA9mzuTcPC6fMYEb1qnwz8DUt7H3J6Ag=="></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#101828;--muted:#667085;--line:#e6eaf0;--surface:#fff;
+      --soft:#f6f8fb;--blue:#087ea4;--blue-dark:#075a76;--cyan:#37c6dc;
+      --navy:#0b1726;--danger:#d92d20;--gold:#f5b700;
+      --shadow:0 20px 50px rgba(16,24,40,.08);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:#f7f9fc}
+    body{width:100%;margin:0;color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.55;overflow-x:hidden}
+    button,input,select{font:inherit}
+    a{color:inherit}
+    :focus-visible{outline:3px solid rgba(8,126,164,.35);outline-offset:3px}
+    .app-shell{width:100%;min-height:100%;overflow:hidden}
+    .page-width{width:100%;max-width:1180px;margin:0 auto;padding-inline:28px}
+    .announcement{padding:9px 20px;text-align:center}
+    .topbar{position:sticky;top:0;z-index:30;border-bottom:1px solid rgba(230,234,240,.85);background:rgba(255,255,255,.86);backdrop-filter:blur(18px)}
+    .nav-row{display:flex;min-height:68px;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:-.04em}
+    .brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,var(--cyan),var(--blue));color:white;box-shadow:0 8px 18px rgba(8,126,164,.24)}
+    .brand-mark svg{width:19px}
+    .nav-links{display:flex;align-items:center;gap:6px}
+    .nav-link{padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:13px;font-weight:600}
+    .nav-link:hover{background:var(--soft);color:var(--ink)}
+    .nav-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:700}
+    .hero{position:relative;padding:48px 0 32px;overflow:hidden}
+    .hero-grid{position:relative;display:grid;grid-template-columns:minmax(240px,.85fr) minmax(0,1.15fr);gap:68px;align-items:center}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #cfe8ee;border-radius:999px;background:#f3fcfd}
+    .pill-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(8,126,164,.1)}
+    .hero h1{max-width:720px;margin:24px 0 20px;letter-spacing:-.065em;line-height:.98}
+    .hero-copy{max-width:670px;margin:0}
+    .actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}
+    .button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:9px;padding:0 19px;border:1px solid transparent;border-radius:13px;text-decoration:none;font-weight:700;transition:transform .18s,box-shadow .18s,background .18s}
+    .button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,24,40,.12)}
+    .button svg{width:18px;height:18px}
+    .visual{position:relative;aspect-ratio:1/1;width:320px;min-width:0;min-height:0;overflow:hidden;justify-self:start;align-self:center;border:1px solid rgba(255,255,255,.8);border-radius:32px;background:#fff;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;padding:18px}
+    .logo-frame{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+    .logo-media{max-height:200px;max-width:100%;object-fit:contain;border-radius:16px}
+    .logo-still{display:none}
+    @media(prefers-reduced-motion:reduce){.logo-video{display:none}.logo-still{display:block}}
+    .visual-header{display:flex;align-items:center;justify-content:space-between;padding:4px 3px 17px;font-size:12px;font-weight:700}
+    .status{display:flex;align-items:center;gap:7px;color:var(--muted)}
+    .status:before{content:"";width:7px;height:7px;border-radius:50%;background:#12b76a}
+    .stats-wrap{padding:8px 0 32px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden;border:1px solid var(--line);border-radius:22px;background:white;box-shadow:0 12px 28px rgba(16,24,40,.04)}
+    .stat{padding:16px;text-align:center;border-right:1px solid var(--line)}
+    .stat:last-child{border-right:0}
+    .stat-value{font-size:22px;font-weight:800;letter-spacing:-.04em;color:var(--blue)}
+    .stat-label{margin-top:4px;text-transform:uppercase;letter-spacing:.08em}
+    .section{padding:40px 0}
+    .section-soft{background:var(--soft);border-block:1px solid var(--line)}
+    .heading-row{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:18px}
+    .eyebrow{display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:.12em}
+    .section-title{margin:0;letter-spacing:-.045em;line-height:1.1}
+    .heading-copy{max-width:430px;margin:0}
+    .shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .shop-card{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;text-decoration:none;box-shadow:0 1px 2px rgba(16,24,40,.02);transition:transform .2s,border-color .2s,box-shadow .2s}
+    .shop-card:hover{transform:translateY(-3px);border-color:#b9dce5;box-shadow:0 12px 24px rgba(16,24,40,.06)}
+    .shop-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:#eaf8fb;color:var(--blue)}
+    .shop-icon svg{width:17px}
+    .shop-label{flex:1;min-width:0;font-weight:700;font-size:14px;color:var(--ink)}
+    .shop-arrow{flex:none;width:16px;color:#98a2b3}
+    .color-card{flex-direction:column;align-items:stretch;gap:8px;justify-content:center;grid-column:4;grid-row:1 / span 2}
+    .color-card-top{display:flex;align-items:center;gap:12px}
+    .shop-card label{margin:0;flex:1}
+    .shop-card select{width:100%;border:0;background:transparent;color:inherit;font-weight:700;cursor:pointer}
+    .notice{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding:12px 14px;border:1px solid #fed7d2;border-radius:16px}
+    .notice:last-of-type{margin-bottom:24px}
+    .notice-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:12px;background:#fff0ee;color:var(--danger)}
+    .notice p{margin:0}
+    .reference{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+    .column{display:grid;align-content:start;gap:32px}
+    .section-head{display:flex;align-items:center;gap:11px;margin:0 0 10px;letter-spacing:-.025em}
+    .section-head-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:11px;background:#eaf8fb;color:var(--blue)}
+    .section-head-icon svg{width:17px}
+    .accordion-list{display:grid;gap:8px}
+    .accordion-item{overflow:hidden;border:1px solid var(--line);border-radius:15px;background:white;transition:border-color .2s,box-shadow .2s}
+    .accordion-item.open{border-color:#b9dce5;box-shadow:0 8px 20px rgba(16,24,40,.05)}
+    .accordion-header{display:flex;width:100%;align-items:center;gap:11px;padding:12px;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer}
+    .accordion-header:hover{background:#fafcfd}
+    .mini{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:10px;background:var(--soft);color:var(--blue)}
+    .mini svg{width:15px}
+    .chevron{margin-left:auto;color:#98a2b3;transition:transform .22s}
+    .accordion-item.open .chevron{transform:rotate(180deg)}
+    .accordion-body{max-height:0;overflow:hidden;transition:max-height .3s}
+    .accordion-inner{padding:0 14px 14px 51px}
+    .accordion-inner p{margin:0}.accordion-inner p+p{margin-top:9px}
+    .discount-list{padding:0;list-style:none;line-height:1.7}
+    .rate-table{width:100%;margin-top:10px;border-collapse:collapse}
+    .rate-table th,.rate-table td{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+    .rate-table th{color:var(--blue)}
+    .estimator{padding:16px;border:1px solid var(--line);border-radius:20px;background:white;box-shadow:0 10px 28px rgba(16,24,40,.05)}
+    .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    label{display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+    input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--soft);color:var(--ink);font-weight:600}
+    input:focus{border-color:var(--blue);background:white;box-shadow:0 0 0 4px rgba(8,126,164,.09)}
+    .progress{position:relative;height:9px;margin:20px 6px 44px;border-radius:999px;background:#e8edf2}
+    .progress-fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .25s}
+    .marker{position:absolute;top:50%;width:16px;height:16px;border:3px solid #d5dbe3;border-radius:50%;background:white;transform:translate(-50%,-50%)}
+    .marker.reached{border-color:var(--blue);background:var(--cyan)}
+    .marker span{position:absolute;top:20px;left:50%;font-size:9px;font-weight:700;line-height:1.25;text-align:center;white-space:nowrap;transform:translateX(-50%)}
+    .progress-note{margin:6px 0 14px;text-align:center;font-weight:700;color:var(--blue)}
+    .breakdown{overflow:hidden;border:1px solid var(--line);border-radius:14px}
+    .breakdown-row{display:flex;justify-content:space-between;gap:14px;padding:9px 13px;border-bottom:1px solid var(--line)}
+    .breakdown-row:last-child{border:0}
+    .total{background:#f1fafc;font-weight:800;color:var(--blue)}
+    .warning{display:none;margin-top:12px;text-align:center;font-weight:700}
+    .tax-note{margin:12px 0 0}
+    .community{padding:44px 0;background:var(--blue)}
+    .community-title{max-width:680px;margin:0 0 18px;letter-spacing:-.045em;text-wrap:balance}
+    .social-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:14px}
+    .social-card{display:flex;flex-direction:column;min-width:0;padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(255,255,255,.06)}
+    .social-card h2{margin:0}
+    .carousel{position:relative;display:grid;min-height:160px;place-items:center;padding:14px 40px;text-align:center}
+    .stars{color:var(--gold);letter-spacing:.13em}
+    .review-text{margin-top:10px;font-size:17px;font-weight:600;line-height:1.4}
+    .review-meta{margin-top:8px;color:#9fb0c3;font-size:12px;font-weight:600}
+    .arrow{position:absolute;top:50%;display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.6);border-radius:50%;background:rgba(255,255,255,.95);color:var(--blue-dark);cursor:pointer;transform:translateY(-50%);box-shadow:0 4px 12px rgba(11,23,38,.2)}
+    .arrow:hover{background:white;color:var(--navy)}.prev{left:0}.next{right:0}
+    .dots{display:flex;justify-content:center;gap:7px}.dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#526175;cursor:pointer}.dot.active{width:20px;border-radius:999px;background:var(--cyan)}
+    .build{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+    .build-icon{display:grid;place-items:center;width:50px;height:50px;margin:0 auto 12px;border-radius:16px;background:linear-gradient(145deg,var(--cyan),var(--blue));color:white}
+    .build p{max-width:390px;margin:8px auto 16px}
+    .utility{padding:28px 0}
+    .utility-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .utility-card{display:flex;gap:15px;padding:16px;border:1px solid var(--line);border-radius:18px;text-decoration:none;box-shadow:0 8px 20px rgba(16,24,40,.035)}
+    .utility-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:13px;background:#eaf8fb;color:var(--blue)}
+    .utility-card h2{margin:0 0 4px}.utility-card p{margin:0}
+    footer{padding:28px 24px;text-align:center;border-top:1px solid var(--line)}
+    footer p{max-width:900px;margin:8px auto 0}
+    @media(max-width:950px){.hero-grid,.reference{grid-template-columns:1fr}.visual{width:260px;justify-self:center}.shop-grid{grid-template-columns:repeat(2,1fr)}.color-card{grid-column:auto;grid-row:auto}}
+    @media(max-width:760px){.nav-links{display:none}.social-grid,.utility-grid{grid-template-columns:1fr}.heading-row{display:block}.heading-copy{margin-top:12px}}
+    @media(max-width:560px){.page-width{padding-inline:16px}.hero{padding:32px 0 24px}.actions{flex-direction:column}.button{width:100%}.visual{padding:12px}.shop-grid,.fields{grid-template-columns:1fr}.color-card{grid-column:auto;grid-row:auto}.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}.accordion-inner{padding-left:16px}.carousel{padding-inline:32px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+  </style>
+  <script src="//cache.bricklink.info/vendor/iframeResizer.contentWindow.3.5.3.min.js"></script>
+  <script src="/_sdk/935a53bc2e11fb8d.data_sdk.js" type="text/javascript" integrity="sha512-qr2oyPnEys1WebcOABaRh6hG77r5PWpqeWW6JTKbRJqly/INsfBi31CVNlTmHqjgeLpkVmmHZJUdxSx/32tOFQ=="></script>
+  <script src="/_sdk/6030e540d4419216.resizing_sdk.js" type="text/javascript" integrity="sha512-b5KWzyoXsbWP4smq4sftIi6Kts4YVBpBsz0BwCViwbBJkK64a3/Z6ZMdWA+qnplNcXw4mhZeqvQi3mOosiRJdA=="></script>
+ </head>
+ <body data-template-id="__page-root" style="background: linear-gradient(rgb(255, 255, 255), rgb(247, 249, 252));">
+  <div class="app-shell">
+   <div class="page-width" style="padding-top:16px">
+	   
+	        <!-- Sales Banner -->
+            <aside data-template-id="sale-panel" class="notice canva-banner" style="background: #eaf8fb; border-color: #a9e0ec; margin-bottom:8px;">
+            <span class="notice-icon" style="background: #d3f0f6; color: var(--blue-dark);"><i data-lucide="tag"></i></span>
+            <p data-template-id="sale-notice" class="canva-text" style="color: var(--blue-dark); font-weight: 600; font-style: normal; font-size: 14px;">Sale: 30% Off All Parts & Minifigures! (& Check out shipping discounts below!)</p>
+            </aside>
+
+	        <!-- Gift with Purchase
+            <aside data-template-id="gift-panel" class="notice canva-banner" style="background: rgb(240, 253, 244); border-color: rgb(187, 247, 208); margin-bottom:8px;">
+            <span class="notice-icon" style="background: rgb(220, 252, 231); color: rgb(21, 128, 61);"><i data-lucide="gift"></i></span>
+            <p data-template-id="gift-notice" class="canva-text" style="color: rgb(21, 128, 61); font-weight: 600; font-style: normal; font-size: 14px;">Gift w/ Purchase: All orders $30 or more (total before shipping and taxes) will receive a sealed LEGO® DUPLO® Set 30712 Celebration Cake. Set not found in bricklink store inventory - No need to add to order; No coupon needed; Set will be placed in shipment upon packing, if order qualifies; while supplies last.</p>
+            </aside>
+	        -->
+
+	   	    <!-- Vacation Banner -->
+	        <aside data-template-id="vacation-panel" class="notice canva-banner" style="background: rgb(255, 251, 235); border-color: rgb(253, 230, 138); margin-bottom:8px;">
+            <span class="notice-icon" style="background: rgb(254, 243, 199); color: rgb(180, 83, 9);"><i data-lucide="alert-triangle"></i></span>
+            <p data-template-id="vacation-notice" class="canva-text" style="color: rgb(146, 64, 14); font-weight: 600; font-style: normal; font-size: 14px;">Vacation Notice: On vacation November 29th - December 7th. Any orders placed during vacation will be shipped earliest December 8th and latest December 10th.</p>
+            </aside>
+	        
+	   
+   </div>
+   <main id="top">
+    <section class="hero">
+     <div class="page-width hero-grid">
+      <aside data-template-id="snapshot-panel" class="visual canva-panel" aria-label="Rehnex logo" style="background: rgb(255, 255, 255);">
+       <div class="logo-frame">
+        <video class="logo-video logo-media" autoplay muted loop playsinline poster="rehnex-logo-poster.png" aria-label="Rehnex logo animation">
+         <source src="rehnex-logo.mp4" type="video/mp4">
+        </video>
+        <img data-template-id="logo-image" class="logo-still logo-media" loading="lazy" src="rehnex-logo.png" alt="Rehnex logo">
+       </div>
+      </aside>
+      <div>
+       <div class="pill"><span class="pill-dot"></span><span data-template-id="hero-badge" class="canva-tag" style="color: rgb(7, 90, 118); font-weight: 700; font-style: normal; font-size: 11px; letter-spacing: 0.06rem;">INDEPENDENT BRICKLINK SELLER · DES MOINES, IOWA</span>
+       </div>
+       <h1 data-template-id="hero-heading" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 800; font-style: normal; font-size: 44px; letter-spacing: -0.06rem; line-height: 1.02;">Quality parts for what’s next.</h1>
+       <p data-template-id="hero-subtext" class="hero-copy canva-text" style="color: rgb(102, 112, 133); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.6;">Since 2023, Rehnex has supplied quality LEGO® parts, minifigures, and sets from the heart of the Midwest. Every order is carefully counted, securely packed, and backed by reliable service.</p>
+       <div class="actions">
+        <a data-template-id="hero-shop-button" class="button canva-button" href="https://store.bricklink.com/Rehnex#/shop?o={%22showHomeItems%22:1}" target="_blank" rel="noopener noreferrer" style="background: rgb(8, 126, 164); color: rgb(255, 255, 255);"> <i data-lucide="shopping-bag"></i><span data-template-id="hero-shop-label" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 15px;">Shop on BrickLink</span> </a> <a data-template-id="hero-contact-button" class="button canva-button" href="https://www.bricklink.com/contact.asp?u=Rehnex" target="_blank" rel="noopener noreferrer" style="background: rgb(8, 126, 164); color: rgb(255, 255, 255);"> <i data-lucide="message-circle"></i><span data-template-id="hero-contact-label" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 15px;">Message Rehnex</span> </a>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section class="stats-wrap" aria-label="Store statistics">
+     <div class="page-width">
+      <div class="stats">
+       <div class="stat">
+        <div class="stat-value" id="stat-lots">
+         —
+        </div>
+        <div data-template-id="stat-lots-label" class="stat-label canva-text" style="color: rgb(102, 112, 133); font-weight: 700; font-style: normal; font-size: 10px;">Unique Lots</div>
+       </div>
+       <div class="stat">
+        <div class="stat-value" id="stat-items">
+         —
+        </div>
+        <div data-template-id="stat-items-label" class="stat-label canva-text" style="color: rgb(102, 112, 133); font-weight: 700; font-style: normal; font-size: 10px;">Store Items</div>
+       </div>
+       <div class="stat">
+        <div class="stat-value" id="stat-feedback">
+         —
+        </div>
+        <div data-template-id="stat-feedback-label" class="stat-label canva-text" style="color: rgb(102, 112, 133); font-weight: 700; font-style: normal; font-size: 10px;">Buyer Feedback</div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="inventory" class="section section-soft">
+     <div class="page-width">
+      <div class="heading-row">
+       <div><span data-template-id="shop-eyebrow" class="eyebrow canva-text" style="color: rgb(8, 126, 164); font-weight: 800; font-style: normal; font-size: 11px;">SHOP BY CATEGORY</span>
+        <h2 data-template-id="shop-heading" class="section-title canva-text" style="color: rgb(16, 24, 40); font-weight: 800; font-style: normal; font-size: 28px; line-height: 1.1;">Find your next piece.</h2>
+       </div>
+       <p data-template-id="shop-intro" class="heading-copy canva-text" style="color: rgb(102, 112, 133); font-weight: 400; font-style: normal; font-size: 14px;">Browse featured finds, complete sets, minifigures, stickers, and individual parts without digging through menus.</p>
+      </div>
+      <div class="shop-grid">
+       <a data-template-id="shop-card" class="shop-card canva-card" href="https://store.bricklink.com/Rehnex#/shop?o=%7B%22desc%22:1,%22pgSize%22:50,%22showHomeItems%22:1%7D" target="_blank" rel="noopener noreferrer" style="background: rgb(255, 255, 255);"><span class="shop-icon"><i data-lucide="sparkles"></i></span><strong data-template-id="shop-featured" class="shop-label canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">Featured Items</strong><i data-lucide="arrow-up-right" class="shop-arrow"></i></a> <a data-template-id="shop-card" class="shop-card canva-card" href="https://store.bricklink.com/Rehnex#/shop?o=%7B%22itemType%22:%22P%22%7D" target="_blank" rel="noopener noreferrer" style="background: rgb(255, 255, 255);"><span class="shop-icon"><i data-lucide="puzzle"></i></span><strong data-template-id="shop-parts" class="shop-label canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">Parts</strong><i data-lucide="arrow-up-right" class="shop-arrow"></i></a> <a data-template-id="shop-card" class="shop-card canva-card" href="https://store.bricklink.com/Rehnex#/shop?o=%7B%22itemType%22:%22S%22%7D" target="_blank" rel="noopener noreferrer" style="background: rgb(255, 255, 255);"><span class="shop-icon"><i data-lucide="package-open"></i></span><strong data-template-id="shop-sets" class="shop-label canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">Sets</strong><i data-lucide="arrow-up-right" class="shop-arrow"></i></a> <a data-template-id="shop-card" class="shop-card canva-card" href="https://store.bricklink.com/Rehnex#/shop?o=%7B%22itemType%22:%22M%22%7D" target="_blank" rel="noopener noreferrer" style="background: rgb(255, 255, 255);"><span class="shop-icon"><i data-lucide="users"></i></span><strong data-template-id="shop-minifigs" class="shop-label canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">Minifigures</strong><i data-lucide="arrow-up-right" class="shop-arrow"></i></a> <a data-template-id="shop-card" class="shop-card canva-card" href="https://store.bricklink.com/Rehnex#/shop?o=%7B%22itemType%22:%22P%22,%22catID%22:%22160%22%7D" target="_blank" rel="noopener noreferrer" style="background: rgb(255, 255, 255);"><span class="shop-icon"><i data-lucide="tag"></i></span><strong data-template-id="shop-stickers" class="shop-label canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">Stickers</strong><i data-lucide="arrow-up-right" class="shop-arrow"></i></a> <a data-template-id="shop-card" class="shop-card canva-card" href="https://store.bricklink.com/Rehnex#/shop?o=%7B%22bOnWantedList%22:1%7D" target="_blank" rel="noopener noreferrer" style="background: rgb(255, 255, 255);"><span class="shop-icon"><i data-lucide="heart"></i></span><strong data-template-id="shop-wanted" class="shop-label canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">On Your Wanted List</strong><i data-lucide="arrow-up-right" class="shop-arrow"></i></a>
+       <div data-template-id="color-card" class="shop-card canva-card color-card" style="background: rgb(255, 255, 255);">
+        <div class="color-card-top">
+         <span class="shop-icon"><i data-lucide="palette"></i></span>
+         <label data-template-id="color-label" for="color-select" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 13px;">Parts by Color</label>
+        </div>
+        <select id="color-select"><option value="">Choose a color…</option></select>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="information" class="section">
+     <div class="page-width">
+      <aside data-template-id="priority-panel" class="notice canva-banner" style="background: rgb(255, 248, 247);">
+       <span class="notice-icon"><i data-lucide="shield-alert"></i></span>
+       <p data-template-id="priority-notice" class="canva-text" style="color: rgb(180, 35, 24); font-weight: 600; font-style: normal; font-size: 14px;">Priority notice: Every submitted order is binding to the terms and conditions below. Please review them before placing an order.</p>
+      </aside>
+      <div class="reference">
+      <div class="column">
+       <section aria-labelledby="terms-heading">
+        <h2 id="terms-heading" class="section-head"><span class="section-head-icon"><i data-lucide="file-check-2"></i></span><span data-template-id="terms-heading" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 800; font-style: normal; font-size: 20px;">Terms &amp; Conditions</span></h2>
+        <div class="accordion-list">
+         <article class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span class="mini"><i data-lucide="circle-dollar-sign"></i></span><span data-template-id="payment-title" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">Payment Information</span><i class="chevron" data-lucide="chevron-down"></i></button>
+          <div class="accordion-body">
+           <div class="accordion-inner">
+            <p data-template-id="payment-body-1" class="canva-text" style="color: rgb(102, 112, 133); font-weight: 400; font-style: normal; font-size: 13px;">All prices are in USD. PayPal only. Payment is due at checkout. Unpaid orders will be canceled and may result in negative feedback.</p>
+            <p data-template-id="payment-body-2" class="canva-text" style="color: rgb(102, 112, 133); font-weight: 400; font-style: normal; font-size: 13px;">Orders are processed within 1–2 business days after payment and shipped the following business day. Minimum order: $5.</p>
+           </div>
+          </div>
+         </article>
+         <article class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span class="mini"><i data-lucide="star"></i></span><span data-template-id="condition-title" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">Item Condition</span><i class="chevron" data-lucide="chevron-down"></i></button>
+          <div class="accordion-body">
+           <div class="accordion-inner">
+            <p data-template-id="condition-body" class="canva-text" style="color: rgb(102, 112, 133); font-weight: 400; font-style: normal; font-size: 13px;">All LEGO comes from a smoke-free, pet-free environment. New pieces are unused; used pieces are clean and build-ready. I only sell pieces I would use myself.</p>
+           </div>
+          </div>
+         </article>
+         <article class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span class="mini"><i data-lucide="badge-check"></i></span><span data-template-id="quality-title" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">Quality Assurance</span><i class="chevron" data-lucide="chevron-down"></i></button>
+          <div class="accordion-body">
+           <div class="accordion-inner">
+            <p data-template-id="quality-body" class="canva-text" style="color: rgb(102, 112, 133); font-weight: 400; font-style: normal; font-size: 13px;">All lots are double counted for accuracy. If anything seems incorrect, contact me immediately so I can make it right.</p>
+           </div>
+          </div>
+         </article>
+         <article class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span class="mini"><i data-lucide="x-circle"></i></span><span data-template-id="cancel-title" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">Cancelling Orders</span><i class="chevron" data-lucide="chevron-down"></i></button>
+          <div class="accordion-body">
+           <div class="accordion-inner">
+            <p data-template-id="cancel-body" class="canva-text" style="color: rgb(102, 112, 133); font-weight: 400; font-style: normal; font-size: 13px;">Orders are binding contracts. Please confirm your purchase before finalizing. Rehnex reserves the right to cancel an order if expectations cannot be met despite reasonable efforts.</p>
+           </div>
+          </div>
+         </article>
+        </div>
+       </section>
+       <section aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="section-head"><span class="section-head-icon"><i data-lucide="help-circle"></i></span><span data-template-id="faq-heading" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 800; font-style: normal; font-size: 20px;">Frequently Asked Questions</span></h2>
+        <div class="accordion-list">
+         <article class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span class="mini"><i data-lucide="boxes"></i></span><span data-template-id="combine-title" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">Can you combine multiple orders?</span><i class="chevron" data-lucide="chevron-down"></i></button>
+          <div class="accordion-body">
+           <div class="accordion-inner">
+            <p data-template-id="combine-body" class="canva-text" style="color: rgb(102, 112, 133); font-weight: 400; font-style: normal; font-size: 13px;">Yes—if you contact me before a shipping label is purchased. Once a label has been generated, orders can no longer be combined.</p>
+           </div>
+          </div>
+         </article>
+         <article class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span class="mini"><i data-lucide="globe-2"></i></span><span data-template-id="international-title" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">Do you ship internationally?</span><i class="chevron" data-lucide="chevron-down"></i></button>
+          <div class="accordion-body">
+           <div class="accordion-inner">
+            <p data-template-id="international-body" class="canva-text" style="color: rgb(102, 112, 133); font-weight: 400; font-style: normal; font-size: 13px;">No. I currently ship only within the 48 continental U.S. states.</p>
+           </div>
+          </div>
+         </article>
+         <article class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span class="mini"><i data-lucide="life-buoy"></i></span><span data-template-id="missing-title" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">What if a part is missing or incorrect?</span><i class="chevron" data-lucide="chevron-down"></i></button>
+          <div class="accordion-body">
+           <div class="accordion-inner">
+            <p data-template-id="missing-body" class="canva-text" style="color: rgb(102, 112, 133); font-weight: 400; font-style: normal; font-size: 13px;">Reach out right away and I will make it right. Every order is double-checked before shipment, but if something slipped through, please let me know.</p>
+           </div>
+          </div>
+         </article>
+        </div>
+       </section>
+      </div>
+      <div class="column">
+       <section aria-labelledby="shipping-heading">
+        <h2 id="shipping-heading" class="section-head"><span class="section-head-icon"><i data-lucide="truck"></i></span><span data-template-id="shipping-heading" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 800; font-style: normal; font-size: 20px;">Shipping &amp; Handling</span></h2>
+        <div class="accordion-list">
+         <article class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span class="mini"><i data-lucide="navigation"></i></span><span data-template-id="method-title" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">Shipping Method</span><i class="chevron" data-lucide="chevron-down"></i></button>
+          <div class="accordion-body">
+           <div class="accordion-inner">
+            <p data-template-id="method-body" class="canva-text" style="color: rgb(102, 112, 133); font-weight: 400; font-style: normal; font-size: 13px;">All orders ship via USPS. I currently ship only to the 48 continental United States.</p>
+            <p data-template-id="method-body-2" class="canva-text" style="color: rgb(102, 112, 133); font-weight: 400; font-style: normal; font-size: 13px;">All orders placed after 5 PM CST are considered ordered next business day. My business days are Mon-Sat, not including US Federal Holidays. Orders get packed first or second business day of order then shipped the next.</p>
+            <p data-template-id="method-body-3" class="canva-text" style="color: rgb(102, 112, 133); font-weight: 400; font-style: normal; font-size: 13px;">Example: If an order was placed on Thursday at 6 PM CST, it is condsidered ordered Friday and has a ship deadline of Monday.</p>
+           </div>
+          </div>
+         </article>
+         <article class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span class="mini"><i data-lucide="package-check"></i></span><span data-template-id="packaging-title" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">Packaging</span><i class="chevron" data-lucide="chevron-down"></i></button>
+          <div class="accordion-body">
+           <div class="accordion-inner">
+            <p data-template-id="packaging-body" class="canva-text" style="color: rgb(102, 112, 133); font-weight: 400; font-style: normal; font-size: 13px;">Orders use bubble mailers or boxes based on size. Parts are individually bagged for safe transit and easy sorting.</p>
+           </div>
+          </div>
+         </article>
+         <article class="accordion-item"><button class="accordion-header" type="button" aria-expanded="false"><span class="mini"><i data-lucide="scale"></i></span><span data-template-id="pricing-title" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">Weights &amp; Pricing</span><i class="chevron" data-lucide="chevron-down"></i></button>
+          <div class="accordion-body">
+           <div class="accordion-inner">
+            <p data-template-id="pricing-body" class="canva-text" style="color: rgb(102, 112, 133); font-weight: 400; font-style: normal; font-size: 13px;">Shipping is priced at the average label cost per weight category—no hidden fees and no profit on shipping. Orders over 10 lbs cannot be shipped.</p>
+            <ul class="discount-list">
+             <li data-template-id="tier-25" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">🏅 $25+ — 25% off shipping</li>
+             <li data-template-id="tier-50" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">🥉 $50+ — 50% off shipping</li>
+             <li data-template-id="tier-75" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">🥈 $75+ — 75% off shipping</li>
+             <li data-template-id="tier-100" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 14px;">🥇 $100+ — free shipping</li>
+            </ul>
+            <table class="rate-table">
+             <thead>
+              <tr>
+               <th>Weight</th>
+               <th>Price</th>
+              </tr>
+             </thead>
+             <tbody>
+              <tr>
+               <td>0–4 oz</td>
+               <td>$5.69</td>
+              </tr>
+              <tr>
+               <td>4–8 oz</td>
+               <td>$6.04</td>
+              </tr>
+              <tr>
+               <td>8–12 oz</td>
+               <td>$6.70</td>
+              </tr>
+              <tr>
+               <td>12–15 oz</td>
+               <td>$7.72</td>
+              </tr>
+              <tr>
+               <td>1–2 lbs</td>
+               <td>$9.66</td>
+              </tr>
+              <tr>
+               <td>2–3 lbs</td>
+               <td>$10.53</td>
+              </tr>
+              <tr>
+               <td>3–4 lbs</td>
+               <td>$11.71</td>
+              </tr>
+              <tr>
+               <td>4–5 lbs</td>
+               <td>$12.54</td>
+              </tr>
+              <tr>
+               <td>5–6 lbs</td>
+               <td>$14.10</td>
+              </tr>
+              <tr>
+               <td>6–7 lbs</td>
+               <td>$14.88</td>
+              </tr>
+              <tr>
+               <td>7–8 lbs</td>
+               <td>$19.53</td>
+              </tr>
+              <tr>
+               <td>8–9 lbs</td>
+               <td>$21.32</td>
+              </tr>
+              <tr>
+               <td>9–10 lbs</td>
+               <td>$32.10</td>
+              </tr>
+             </tbody>
+            </table>
+           </div>
+          </div>
+         </article>
+        </div>
+       </section>
+       <section aria-labelledby="estimate-heading">
+        <h2 id="estimate-heading" class="section-head"><span class="section-head-icon"><i data-lucide="calculator"></i></span><span data-template-id="estimate-heading" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 800; font-style: normal; font-size: 20px;">Estimate Your Order</span></h2>
+        <div data-template-id="estimator-panel" class="estimator canva-panel" style="background: rgb(255, 255, 255);">
+         <form id="estimate-form">
+          <div class="fields">
+           <div><label data-template-id="weight-label" for="weight" class="canva-text" style="color: rgb(102, 112, 133); font-weight: 700; font-style: normal; font-size: 10px;">Weight (oz)</label><input id="weight" type="number" min="0" value="4">
+           </div>
+           <div><label data-template-id="subtotal-label" for="subtotal" class="canva-text" style="color: rgb(102, 112, 133); font-weight: 700; font-style: normal; font-size: 10px;">Order Subtotal ($)</label><input id="subtotal" type="number" min="0" value="0">
+           </div>
+           <div><label data-template-id="zip-label" for="zip" class="canva-text" style="color: rgb(102, 112, 133); font-weight: 700; font-style: normal; font-size: 10px;">ZIP Code</label><input id="zip" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 55401">
+           </div>
+          </div>
+         </form>
+         <div class="progress" aria-hidden="true">
+          <div id="progress-fill" class="progress-fill"></div>
+          <div class="marker" data-threshold="25" style="left:25%"><span>$25<br>
+             25% off</span>
+          </div>
+          <div class="marker" data-threshold="50" style="left:50%"><span>$50<br>
+             50% off</span>
+          </div>
+          <div class="marker" data-threshold="75" style="left:75%"><span>$75<br>
+             75% off</span>
+          </div>
+          <div class="marker" data-threshold="100" style="left:100%"><span>$100<br>
+             Free</span>
+          </div>
+         </div>
+         <div id="progress-note" class="progress-note" aria-live="polite"></div>
+         <div class="breakdown">
+          <div class="breakdown-row"><span data-template-id="subtotal-result-label" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 400; font-style: normal; font-size: 15px;">Items Subtotal</span><span id="result-subtotal">$0.00</span>
+          </div>
+          <div class="breakdown-row"><span id="shipping-result-label">Shipping</span><span id="result-shipping">$5.69</span>
+          </div>
+          <div class="breakdown-row"><span id="tax-result-label">Estimated Tax</span><span id="result-tax">$0.00</span>
+          </div>
+          <div class="breakdown-row total"><span data-template-id="total-result-label" class="canva-text" style="color: rgb(8, 126, 164); font-weight: 800; font-style: normal; font-size: 15px;">Estimated Total</span><span id="result-total">$5.69</span>
+          </div>
+         </div>
+         <div id="over-limit" data-template-id="over-limit" class="warning canva-text" style="color: rgb(217, 45, 32); font-weight: 700; font-style: normal; font-size: 15px;">This order exceeds the 10 lb shipping limit—please contact me before ordering.</div>
+         <p data-template-id="tax-note" class="tax-note canva-text" style="color: rgb(102, 112, 133); font-weight: 400; font-style: normal; font-size: 11px;">
+  <strong>Tax:</strong> Estimated using an approximate state-level rate based on your ZIP code. BrickLink calculates and collects the exact tax at checkout.<br><br>
+  <strong>Packaging Weight:</strong> A 3 oz adjustment accounts for shipping materials and is not automatically included. Add 3 oz to your estimated order weight for a more accurate shipping estimate.
+</p>
+        </div>
+       </section>
+      </div>
+      </div>
+     </div>
+    </section>
+    <section id="reviews" class="community">
+     <div class="page-width">
+      <h2 data-template-id="community-heading" class="community-title canva-text" style="color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 30px; line-height: 1.1;">Made for builders. Backed by buyers.</h2>
+      <div class="social-grid">
+       <article data-template-id="review-panel" class="social-card canva-card" style="background: linear-gradient(rgb(255, 255, 255), rgb(247, 249, 252));">
+        <h2 data-template-id="reviews-heading" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 800; font-style: normal; font-size: 18px;">What buyers are saying</h2>
+        <div class="carousel">
+         <button id="review-prev" class="arrow prev" type="button" aria-label="Previous review"><i data-lucide="chevron-left"></i></button>
+         <div>
+          <div id="review-text" class="review-text" aria-live="polite"></div>
+          <div id="review-meta" class="review-meta"></div>
+         </div><button id="review-next" class="arrow next" type="button" aria-label="Next review"><i data-lucide="chevron-right"></i></button>
+        </div>
+        <div id="review-dots" class="dots"></div>
+       </article>
+       <article data-template-id="build-panel" class="social-card canva-card" style="background: linear-gradient(rgb(255, 255, 255), rgb(247, 249, 252));">
+        <h2 data-template-id="build-heading" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 800; font-style: normal; font-size: 18px;">Customer Build Showcase</h2>
+        <div class="build">
+         <div class="build-icon"><i data-lucide="camera"></i>
+         </div><strong data-template-id="build-title" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 15px;">Your build could be first.</strong>
+         <p data-template-id="build-text" class="canva-text" style="color: rgb(174, 188, 205); font-weight: 400; font-style: normal; font-size: 13px;">Send a photo of your MOC, build, or minifigure made with Rehnex parts and it could be featured here.</p><a data-template-id="build-button" class="button canva-button" href="mailto:RehnexBricklink@gmail.com?subject=My%20Rehnex%20Build%20Showcase%20Submission" style="background: rgb(255, 255, 255); color: rgb(16, 24, 40);"><i data-lucide="send"></i><span data-template-id="build-button-label" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 700; font-style: normal; font-size: 15px;">Share Your Build</span></a>
+        </div>
+       </article>
+      </div>
+     </div>
+    </section>
+    <section class="utility" aria-label="Additional store information">
+     <div class="page-width utility-grid">
+      <article data-template-id="fact-card" class="utility-card canva-card" style="background: rgb(255, 255, 255); grid-column: 1 / -1;"><span class="utility-icon"><i data-lucide="lightbulb"></i></span>
+       <div>
+        <h2 data-template-id="fact-label" class="canva-text" style="color: rgb(8, 126, 164); font-weight: 800; font-style: normal; font-size: 13px;">LEGO Fact of the Day</h2>
+        <p id="fact-text"></p>
+       </div>
+      </article>
+     </div>
+    </section>
+   </main>
+   <footer data-template-id="footer-panel" class="canva-footer" style="background: rgb(255, 255, 255);">
+    <strong data-template-id="footer-line" class="canva-text" style="color: rgb(16, 24, 40); font-weight: 800; font-style: normal; font-size: 15px; letter-spacing: 0.06rem;">REHNEX · QUALITY PARTS FOR WHAT’S NEXT</strong>
+    <p data-template-id="footer-legal-1" class="canva-text" style="color: rgb(102, 112, 133); font-weight: 400; font-style: normal; font-size: 10px;">Rehnex and the Rehnex logo are trademarks of Rehnex™. Copyright © 2026 Rehnex. All rights reserved.</p>
+    <p data-template-id="footer-legal-2" class="canva-text" style="color: rgb(152, 162, 179); font-weight: 400; font-style: normal; font-size: 10px;">LEGO, the LEGO logo, BrickLink, the Minifigure, DUPLO, FRIENDS, MINIFIGURES, DREAMZzz, NINJAGO, VIDIYO and MINDSTORMS are trademarks of the LEGO Group. © 2026 The LEGO Group. Some LEGO® sets contain small parts and are not suitable for children under 3 years of age.</p>
+   </footer>
+  </div>
+  <script>
+  const rates=[[4,5.69],[8,6.04],[12,6.70],[15,7.72],[32,9.66],[48,10.53],[64,11.71],[80,12.54],[96,14.10],[112,14.88],[128,19.53],[144,21.32],[160,32.10]];
+  const taxes={MN:.0688,IA:.06,WI:.05,SD:.042,ND:.05,IL:.0625,CA:.0725,NY:.04,TX:.0625,WA:.065};
+  function stateFromZip(zip){
+    const n=Number(zip.slice(0,3));
+    if(n>=550&&n<=567)return"MN";if(n>=500&&n<=528)return"IA";if(n>=530&&n<=549)return"WI";
+    if(n>=570&&n<=577)return"SD";if(n>=580&&n<=588)return"ND";if(n>=600&&n<=629)return"IL";
+    if(n>=900&&n<=961)return"CA";if(n>=100&&n<=149)return"NY";if(n>=750&&n<=799)return"TX";
+    if(n>=980&&n<=994)return"WA";return"";
+  }
+  document.querySelectorAll(".accordion-header").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const item=button.closest(".accordion-item");
+      const body=item.querySelector(".accordion-body");
+      const open=item.classList.toggle("open");
+      button.setAttribute("aria-expanded",String(open));
+      body.style.maxHeight=open?body.scrollHeight+"px":"0px";
+    });
+  });
+  function discountFor(value){if(value>=100)return 1;if(value>=75)return .75;if(value>=50)return .5;if(value>=25)return .25;return 0}
+  function calculate(){
+    const weight=Math.max(0,parseFloat(document.getElementById("weight").value)||0);
+    const subtotal=Math.max(0,parseFloat(document.getElementById("subtotal").value)||0);
+    const zip=document.getElementById("zip").value.trim();
+    const warning=document.getElementById("over-limit");
+    document.getElementById("progress-fill").style.width=Math.min(subtotal,100)+"%";
+    document.querySelectorAll(".marker").forEach(marker=>marker.classList.toggle("reached",subtotal>=Number(marker.dataset.threshold)));
+    const next=[25,50,75,100].find(t=>subtotal<t);
+    document.getElementById("progress-note").textContent=subtotal>=100?"Free shipping unlocked!":"$"+(next-subtotal).toFixed(2)+" more to unlock the next discount";
+    document.getElementById("result-subtotal").textContent="$"+subtotal.toFixed(2);
+    if(weight>160){
+      warning.style.display="block";
+      ["result-shipping","result-tax","result-total"].forEach(id=>document.getElementById(id).textContent="—");
+      return;
+    }
+    warning.style.display="none";
+    let base=rates[rates.length-1][1];
+    for(const [max,cost] of rates){if(weight<=max){base=cost;break}}
+    const discount=discountFor(subtotal);
+    const shipping=base*(1-discount);
+    const state=zip.length>=3?stateFromZip(zip):"";
+    const tax=(subtotal+shipping)*(taxes[state]||0);
+    document.getElementById("shipping-result-label").textContent=discount?"Shipping ("+(discount*100)+"% off)":"Shipping";
+    document.getElementById("tax-result-label").textContent=state?"Estimated Tax ("+state+")":"Estimated Tax";
+    document.getElementById("result-shipping").textContent="$"+shipping.toFixed(2);
+    document.getElementById("result-tax").textContent="$"+tax.toFixed(2);
+    document.getElementById("result-total").textContent="$"+(subtotal+shipping+tax).toFixed(2);
+  }
+  document.getElementById("estimate-form").addEventListener("submit",event=>event.preventDefault());
+  ["weight","subtotal","zip"].forEach(id=>document.getElementById(id).addEventListener("input",calculate));
+  document.getElementById("color-select").addEventListener("change",event=>{
+    if(!event.target.value)return;
+    window.open("https://store.bricklink.com/Rehnex#/shop?o=%7B%22itemType%22:%22P%22,%22colorID%22:"+encodeURIComponent(event.target.value)+"%7D","_blank");
+    event.target.selectedIndex=0;
+  });
+  const reviews=[
+    ["Everything as it should be. 100% correct and well packaged.", "traintrax · 8/15/26"],
+    ["One of the best sellers I’ve ever ever bought from. Great seller. Fast shipping.", "MrWood42 · 7/28/26"],
+    ["Items arrived very fast and in perfect condition. Great shop!", "Heathert73 · 6/27/26"],
+    ["arrived quickly, exactly as described, super appreciated", "markduncan · 5/28/26"],
+    ["FAST! Great parts. Great packaging. Wonderful seller.", "k1965a · 5/13/26"],
+    ["great store & seller!! recommended for all your LEGO needs!!", "jms2027 · 10/8/25"],
+    ["Great Seller! Great Minifigures! Would buy from again in an instant! A+++", "zeeverse · 9/3/25"],
+    ["Amazing seller, order arrived promptly and with everything as described. TY", "bb-4865003 · 8/21/25"],
+    ["Awesome fast service, highly recommended", "Roger723 · 6/12/25"],
+    ["Excellent items and excellent service! (◕‿◕)...Thank you!", "Bricksteroni · 6/9/25"],
+    ["Excellent seller, fast shipping, everything as described. Thank you!!", "LegoStoryW · 3/1/25"],
+    ["Great communication, packaging and quality all around! Would buy again", "J_murphy20 · 2/27/25"],
+    ["Clean, quick and as advertised. Would order from again.", "Sduerr85 · 10/22/24"],
+    ["Good Seller, super fast shipment, well packed. Thank You !", "PAU813 · 8/19/24"],
+    ["Gr8 selection and prices. Thanks so much", "crushing71 · 11/27/23"],
+    ["Quick ship, good packaging, thanks.", "Haufbraunn · 11/10/23"],
+    ["Thanks for the great pieces and fast service, grandsons are happy.", "Eric63 · 9/21/23"],
+    ["Great Seller! Arrived fast! Will be back for more", "missbrixx · 8/24/23"],
+    ["Thank You! Processed and shipped quickly!", "Mdball1416 · 8/8/23"],
+    ["Great seller, fast service, would buy from again", "Ethongoo · 8/4/23"],
+    ["Fantastic seller! A+++", "OramSolutions · 8/2/23"]
+  ];
+  let reviewIndex=0,reviewTimer;
+  const dots=document.getElementById("review-dots");
+  reviews.forEach((_,index)=>{
+    const dot=document.createElement("button");
+    dot.type="button";dot.className="dot";dot.setAttribute("aria-label","Show review "+(index+1));
+    dot.addEventListener("click",()=>showReview(index));dots.appendChild(dot);
+  });
+  function showReview(index){
+    reviewIndex=(index+reviews.length)%reviews.length;
+    document.getElementById("review-text").textContent="“"+reviews[reviewIndex][0]+"”";
+    document.getElementById("review-meta").textContent=reviews[reviewIndex][1];
+    [...dots.children].forEach((dot,i)=>dot.classList.toggle("active",i===reviewIndex));
+    clearInterval(reviewTimer);reviewTimer=setInterval(()=>showReview(reviewIndex+1),7000);
+  }
+  document.getElementById("review-prev").addEventListener("click",()=>showReview(reviewIndex-1));
+  document.getElementById("review-next").addEventListener("click",()=>showReview(reviewIndex+1));
+  const facts=[
+"LEGO molds are engineered to an accuracy of about 4 micrometres—just 0.004 millimetres—because even tiny dimensional differences can affect how reliably bricks connect.",
+"The famous 915,103,765 combinations of six 2×4 bricks are calculated using six bricks of the same color; the staggering number comes entirely from rearranging the same six pieces.",
+"The 1958 LEGO patent did more than protect a brick's shape—it introduced the new coupling principle using internal tubes, creating the basic connection system that still defines LEGO bricks today.",
+"LEGO's transition away from wooden toys was triggered by a 1960 fire that destroyed the company's wooden-toy warehouse; after the fire, LEGO discontinued wooden-toy production and concentrated on its plastic building system.",
+"The LEGO wheel was introduced in 1962, and LEGO itself identifies it as the element that introduced movement into the LEGO System in Play—turning the system from something primarily structural into something that could easily roll.",
+"LEGO's first train arrived in 1966 with both rails and a motor, meaning powered LEGO trains existed more than a decade before the modern LEGO minifigure.",
+"The modern LEGO minifigure launched in 1978 as part of a much larger redesign called the “System within the System,” which introduced Castle, Space, and Town as coordinated play themes rather than simply adding a new character.",
+"LEGO's first Pirates minifigures in 1989 were a major character-design milestone because they were the first LEGO minifigures to receive multiple facial expressions, moving beyond the standardized single smile used by earlier figures.",
+"The LEGO Group's 1978 Space launch was not simply a new theme; it introduced specialized new elements such as transparent yellow windows, radar dishes, and antennas while establishing the visual language that made classic LEGO Space immediately recognizable.",
+"BrickLink did not begin as BrickLink—it launched on June 19, 2000, under the name BrickBay, created by programmer and AFOL Dan Jezek as a marketplace for fans trading rare sets, bricks, and minifigures.",
+"BrickBay's first year demonstrated just how badly LEGO fans wanted a centralized marketplace: BrickLink's own history records transactions growing from about $170,000 to nearly $900,000 in that first year.",
+"For years, most BrickLink users knew Dan Jezek simply as “Admin”; his real identity was largely unknown to the community using the site he had created.",
+"After Dan Jezek died unexpectedly in 2010, his mother Eliska continued operating BrickLink because so many members depended on the site, including people whose livelihoods were tied to it.",
+"BrickLink was not acquired directly by LEGO from its founder: NXMH acquired the company in 2013, and the LEGO Group then announced its acquisition of BrickLink from NXMH on November 26, 2019.",
+"BrickLink's catalog is sophisticated enough to maintain an “Item Relationships” system that identifies connections beyond items merely appearing in the same set—including similar molds, paired parts, different-color assemblies, redesigned sets, and even stickered versus non-stickered minifigure matches.",
+"BrickLink currently tracks thousands of catalog relationships between LEGO items; its relationship database includes categories such as similar parts with similar molds, similar parts with different molds, paired parts, and sets that were redesigned during production.",
+"BrickLink can treat two pieces that look nearly identical as separate catalog items when their molds differ, meaning the catalog preserves physical distinctions that a casual collector might never notice.",
+"BrickLink's catalog can distinguish sets that share the same set number but are different catalog entries because of differences such as packaging, graphics, parts, or other production variations.",
+"BrickLink's color system is not simply a copy of LEGO's official color names: BrickLink explicitly states that its color names do not always match LEGO's names and that it does not recognize every color LEGO has produced.",
+"BrickLink's color database preserves historical colors specifically for collectors, and its current Color Guide includes a “Years Color Existed” filter—allowing a collector to investigate colors that existed for only a short period of LEGO history.",
+"BrickLink records some remarkably short-lived colors; for example, its catalog currently lists Neon Orange as existing from 1997–1999 and Lemon as existing only in 1992.",
+"BrickLink's color database also reveals that some familiar colors have surprisingly long histories: its current data lists White from 1949 onward and Red from 1949 onward.",
+"BrickLink's catalog has rules for deciding what color an assembly actually is; when there is no obvious color, it can use the base or bottommost component rather than simply treating every visible color as a separate catalog color.",
+"BrickLink can recognize a part's “known colors” through nested inventories up to 10 levels deep—for example, a subpart can be recognized through a chain involving a part, minifigure, gear item, and finally a set.",
+"BrickLink's catalog contains historical LEGO bill-of-materials data for some sets released before 1996, giving collectors access to inventory information from an era when LEGO's modern digital catalog systems did not yet exist.",
+"BrickLink's Price Guide does more than show an asking price: its Part Out Value calculates the total value of a set's individual regular items using price-guide data, allowing collectors to compare a set's value as a whole against its value as individual parts.",
+"BrickLink can catalog a set as having been redesigned during production; its Item Relationships database currently contains a dedicated category for sets that were changed while they were being produced.",
+"BrickLink even distinguishes certain minifigure variations that occur within the same set, including in-set variants and stickered versus non-stickered versions.",
+"BrickLink's catalog is not a static database that was simply completed years ago—it maintains additions and changes continuously, with thousands of catalog relationships and other catalog entries added or modified over time.",
+"The LEGO Group's decision to acquire BrickLink in 2019 was explicitly framed as a way to strengthen its connection with adult LEGO fans, turning a fan-created marketplace that began as BrickBay in 2000 into an official part of the LEGO Group's ecosystem."
+  ];
+  const today=new Date(),start=new Date(today.getFullYear(),0,0);
+  const day=Math.floor((today-start)/86400000);
+  document.getElementById("fact-text").textContent=facts[(day-1+facts.length)%facts.length];
+  calculate();showReview(0);lucide.createIcons();
+  // ---------- Load live stats + in-stock colors from site-config.json ----------
+  // site-config.json is rewritten daily by update_stats.py via the GitHub Action;
+  // this just reads whatever numbers/colors are currently in it.
+  fetch('site-config.json?_=' + Date.now())
+    .then(res => res.json())
+    .then(cfg => {
+      if (cfg.stats) {
+        const lots = document.getElementById('stat-lots');
+        const items = document.getElementById('stat-items');
+        const feedback = document.getElementById('stat-feedback');
+        if (lots) lots.textContent = (cfg.stats.uniqueLots ?? '—').toLocaleString ? cfg.stats.uniqueLots.toLocaleString() : cfg.stats.uniqueLots;
+        if (items) items.textContent = (cfg.stats.totalItems ?? '—').toLocaleString ? cfg.stats.totalItems.toLocaleString() : cfg.stats.totalItems;
+        if (feedback) feedback.textContent = (cfg.stats.feedbackReceived ?? '—').toLocaleString ? cfg.stats.feedbackReceived.toLocaleString() : cfg.stats.feedbackReceived;
+      }
+      const colorSelect = document.getElementById('color-select');
+      if (colorSelect && cfg.colorsInStock && cfg.colorsInStock.length) {
+        cfg.colorsInStock
+          .slice()
+          .sort((a, b) => a.name.localeCompare(b.name))
+          .forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.id;
+            opt.textContent = c.name;
+            colorSelect.appendChild(opt);
+          });
+      }
+    })
+    .catch(() => {
+      // site-config.json missing or unreachable — leave the "—" placeholders as-is.
+    });
+</script>
+ 
+</body></html>
