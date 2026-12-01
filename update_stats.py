@@ -13,7 +13,9 @@ Diagnostic version:
 
 import json
 import os
+import random
 from datetime import date
+from urllib.parse import quote
 from requests_oauthlib import OAuth1Session
 
 CONSUMER_KEY = os.environ["BL_CONSUMER_KEY"]
@@ -90,7 +92,7 @@ def get_inventory_stats():
         lot.get("color_id") for lot in data
         if lot.get("color_id") not in (None, 0)
     })
-    return unique_lots, total_items, color_ids
+    return unique_lots, total_items, color_ids, data
 
 
 def get_color_names(color_ids):
@@ -99,9 +101,78 @@ def get_color_names(color_ids):
         raise RuntimeError("BrickLink colors data was not a list.")
     name_lookup = {c["color_id"]: c["color_name"] for c in all_colors}
     return [
-        {"id": cid, "name": name_lookup.get(cid, f"Color {cid}")}
+        {
+            "id": cid,
+            "name": name_lookup.get(cid, f"Color {cid}"),
+            "imagePart": 3001 if cid in (95, 241) else 3005,
+        }
         for cid in color_ids
     ]
+
+
+def build_inventory_insights(inventory, colors_in_stock):
+    """Build compact public-facing summaries from active inventory records."""
+    type_counts = {"parts": 0, "minifigures": 0, "other": 0}
+    type_quantities = {"parts": 0, "minifigures": 0, "other": 0}
+    color_summary = {}
+    low_stock_lots = 0
+    part_candidates, minifig_candidates = [], []
+
+    for lot in inventory:
+        item = lot.get("item") or {}
+        item_type = item.get("type", "")
+        quantity = int(lot.get("quantity", 0) or 0)
+        color_id = lot.get("color_id")
+        if quantity <= 2:
+            low_stock_lots += 1
+
+        bucket = "parts" if item_type == "P" else "minifigures" if item_type == "M" else "other"
+        type_counts[bucket] += 1
+        type_quantities[bucket] += quantity
+
+        if color_id not in (None, 0):
+            entry = color_summary.setdefault(str(color_id), {"lots": 0, "quantity": 0})
+            entry["lots"] += 1
+            entry["quantity"] += quantity
+
+        if item_type in ("P", "M") and item.get("no") and color_id is not None:
+            candidate = {
+                "type": item_type,
+                "number": str(item["no"]),
+                "name": item.get("name") or str(item["no"]),
+                "colorId": color_id,
+                "colorName": next((c["name"] for c in colors_in_stock if c["id"] == color_id), ""),
+                "quantity": quantity,
+                "imageUrl": f"https://img.bricklink.com/ItemImage/{item_type}N/{color_id}/{quote(str(item['no']), safe='')}.png",
+            }
+            (part_candidates if item_type == "P" else minifig_candidates).append(candidate)
+
+    # A date-seeded selection gives every visitor the same daily discoveries.
+    today = date.today().isoformat()
+    rng = random.Random(today)
+    rng.shuffle(part_candidates)
+    rng.shuffle(minifig_candidates)
+    featured = part_candidates[:4] + minifig_candidates[:2]
+
+    colors = []
+    for color in colors_in_stock:
+        totals = color_summary.get(str(color["id"]), {"lots": 0, "quantity": 0})
+        colors.append({
+            **color,
+            "lots": totals["lots"],
+            "quantity": totals["quantity"],
+        })
+
+    return {
+        "inventoryBreakdown": {
+            "parts": {"lots": type_counts["parts"], "quantity": type_quantities["parts"]},
+            "minifigures": {"lots": type_counts["minifigures"], "quantity": type_quantities["minifigures"]},
+            "other": {"lots": type_counts["other"], "quantity": type_quantities["other"]},
+        },
+        "lowStockLots": low_stock_lots,
+        "featuredItems": featured,
+        "colorsInStock": colors,
+    }
 
 
 def get_feedback_received_count():
@@ -116,9 +187,10 @@ def main():
     with open(config_path, "r", encoding="utf-8") as f:
         config = json.load(f)
 
-    unique_lots, total_items, color_ids = get_inventory_stats()
+    unique_lots, total_items, color_ids, inventory = get_inventory_stats()
     feedback_received = get_feedback_received_count()
     colors_in_stock = get_color_names(color_ids)
+    insights = build_inventory_insights(inventory, colors_in_stock)
 
     config["stats"] = {
         "uniqueLots": unique_lots,
@@ -126,7 +198,19 @@ def main():
         "feedbackReceived": feedback_received,
         "lastUpdated": date.today().isoformat(),
     }
-    config["colorsInStock"] = colors_in_stock
+    config.update(insights)
+
+    history = config.get("statsHistory", [])
+    snapshot = {
+        "date": date.today().isoformat(),
+        "uniqueLots": unique_lots,
+        "totalItems": total_items,
+    }
+    if not history or history[-1].get("date") != snapshot["date"]:
+        history.append(snapshot)
+    else:
+        history[-1] = snapshot
+    config["statsHistory"] = history[-90:]
 
     with open(config_path, "w", encoding="utf-8") as f:
         json.dump(config, f, indent=2)
