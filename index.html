@@ -270,6 +270,7 @@
         <div class="insight-card"><div class="insight-label">Other Lots</div><div class="insight-value" id="insight-other">—</div><div class="insight-sub" id="insight-other-qty">Loading inventory</div></div>
         <div class="insight-card"><div class="insight-label">Low Stock</div><div class="insight-value" id="insight-low-stock">—</div><div class="insight-sub">Lots with 2 or fewer available</div></div>
        </div>
+       <p id="inventory-growth" class="inventory-note" aria-live="polite">Inventory trends will appear as daily snapshots accumulate.</p>
        <div class="discovery-block">
         <div class="heading-row"><div><span class="eyebrow" style="color:var(--blue);font-size:11px;font-weight:800">DAILY DISCOVERIES</span><h3 class="section-title" style="font-size:21px">A few finds from the shelves.</h3></div><p class="heading-copy" style="font-size:12px">Fresh selections rotate automatically each day.</p></div>
         <div id="daily-featured" class="discovery-grid"><div class="inventory-note">Loading today's finds…</div></div>
@@ -718,6 +719,16 @@
         document.getElementById("insight-"+id+"-qty").textContent=formatNumber(item.quantity)+" pieces in stock";
       });
       document.getElementById("insight-low-stock").textContent=formatNumber(cfg.lowStockLots);
+      const history=Array.isArray(cfg.statsHistory)?cfg.statsHistory:[];
+      if(history.length>1){
+        const first=history[0],last=history[history.length-1];
+        const lotDelta=Number(last.uniqueLots||0)-Number(first.uniqueLots||0);
+        const itemDelta=Number(last.totalItems||0)-Number(first.totalItems||0);
+        const milestone=(Math.floor(Number(cfg.stats?.uniqueLots||0)/500)+1)*500;
+        document.getElementById("inventory-growth").textContent=
+          "Inventory change since "+first.date+": "+(lotDelta>=0?"+":"")+formatNumber(lotDelta)+" lots and "+
+          (itemDelta>=0?"+":"")+formatNumber(itemDelta)+" pieces · Next lot milestone: "+formatNumber(milestone)+".";
+      }
       renderFeatured(cfg.featuredItems||[]);renderColorExplorer(cfg.colorsInStock||[]);
       const colorSelect=document.getElementById("color-select");
       if(colorSelect&&Array.isArray(cfg.colorsInStock)){
