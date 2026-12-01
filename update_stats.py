@@ -120,7 +120,8 @@ def build_inventory_insights(inventory, colors_in_stock):
 
     for lot in inventory:
         item = lot.get("item") or {}
-        item_type = item.get("type", "")
+        raw_type = str(item.get("type", "")).upper()
+        item_type = {"PART": "P", "MINIFIG": "M", "SET": "S", "BOOK": "B", "GEAR": "G"}.get(raw_type, raw_type)
         quantity = int(lot.get("quantity", 0) or 0)
         color_id = lot.get("color_id")
         if quantity <= 2:
