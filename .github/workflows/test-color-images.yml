@@ -1,0 +1,98 @@
+name: Test BrickLink color images
+
+on:
+  push:
+    branches:
+      - diagnostic/bricklink-color-image-test
+    paths:
+      - ".github/workflows/test-color-images.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image tools
+        run: pip install requests pillow
+      - name: Test BrickLink 1x1 brick images for every stocked color
+        run: |
+          python - <<'PY'
+          import csv, hashlib, io, json, os, time
+          from collections import defaultdict
+          from PIL import Image, ImageDraw
+          import requests
+
+          with open("site-config.json", encoding="utf-8") as f:
+              colors = json.load(f)["colorsInStock"]
+
+          os.makedirs("image-test", exist_ok=True)
+          session = requests.Session()
+          session.headers.update({"User-Agent": "Mozilla/5.0 Rehnex color image diagnostic"})
+          results, tiles, hashes = [], [], defaultdict(list)
+
+          for color in colors:
+              cid, name = color["id"], color["name"]
+              url = f"https://img.bricklink.com/ItemImage/PN/{cid}/3005.png"
+              row = {"color_id": cid, "color": name, "url": url, "status": "", "content_type": "", "bytes": 0, "dimensions": "", "sha256": "", "error": ""}
+              try:
+                  response = session.get(url, timeout=25)
+                  row["status"] = response.status_code
+                  row["content_type"] = response.headers.get("Content-Type", "")
+                  row["bytes"] = len(response.content)
+                  response.raise_for_status()
+                  im = Image.open(io.BytesIO(response.content)).convert("RGBA")
+                  im.load()
+                  row["dimensions"] = f"{im.width}x{im.height}"
+                  digest = hashlib.sha256(response.content).hexdigest()
+                  row["sha256"] = digest
+                  hashes[digest].append(name)
+                  im.thumbnail((130, 110))
+                  tile = Image.new("RGB", (170, 150), "white")
+                  tile.paste(im, ((170-im.width)//2, 4), im if im.mode == "RGBA" else None)
+                  draw = ImageDraw.Draw(tile)
+                  draw.text((6, 118), f"{name} (ID {cid})", fill="black")
+                  tiles.append(tile)
+                  with open(f"image-test/{cid}.png", "wb") as out:
+                      out.write(response.content)
+                  row["error"] = ""
+              except Exception as e:
+                  row["error"] = str(e)[:300]
+                  print(f"FAIL {name} ({cid}): {row['error']}")
+              results.append(row)
+              print(f"{name} ({cid}): HTTP {row['status']} | {row['content_type']} | {row['bytes']} bytes | {row['dimensions']}")
+              time.sleep(0.15)
+
+          with open("image-test/results.csv", "w", newline="", encoding="utf-8") as f:
+              writer = csv.DictWriter(f, fieldnames=results[0].keys())
+              writer.writeheader()
+              writer.writerows(results)
+
+          if tiles:
+              cols = 5
+              rows = (len(tiles) + cols - 1) // cols
+              sheet = Image.new("RGB", (cols*170, rows*150), "#dddddd")
+              for i, tile in enumerate(tiles):
+                  sheet.paste(tile, ((i % cols)*170, (i // cols)*150))
+              sheet.save("image-test/contact-sheet.jpg", quality=92)
+
+          valid = [r for r in results if r["dimensions"]]
+          print(f"\nSUMMARY: {len(valid)}/{len(colors)} images decoded successfully.")
+          print("Identical image files shared by multiple colors:")
+          for digest, names in hashes.items():
+              if len(names) > 1:
+                  print(f"  {len(names)} colors: {', '.join(names)}")
+          print("Review contact-sheet.jpg and results.csv; HTTP 200 alone is not treated as proof of a correct color image.")
+          PY
+      - name: Upload diagnostic results
+        uses: actions/upload-artifact@v4
+        with:
+          name: bricklink-color-image-test
+          path: image-test/
+          if-no-files-found: error
