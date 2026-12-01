@@ -11,6 +11,7 @@ Diagnostic version:
   an empty list, so an API/account/permission issue cannot silently publish 0s.
 """
 
+import html
 import json
 import os
 import random
@@ -143,7 +144,7 @@ def build_inventory_insights(inventory, colors_in_stock):
             candidate = {
                 "type": item_type,
                 "number": str(item["no"]),
-                "name": item.get("name") or str(item["no"]),
+                "name": html.unescape(item.get("name") or str(item["no"])),
                 "colorId": color_id,
                 "colorName": color_name_lookup.get(color_id, ""),
                 "quantity": quantity,
