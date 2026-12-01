@@ -96,3 +96,5 @@ jobs:
           name: bricklink-color-image-test
           path: image-test/
           if-no-files-found: error
+
+# Diagnostic workflow trigger confirmation.
