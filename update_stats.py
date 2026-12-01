@@ -113,10 +113,10 @@ def get_color_names(color_ids):
 
 def build_inventory_insights(inventory, colors_in_stock):
     """Build compact public-facing summaries from active inventory records."""
-    type_counts = {"parts": 0, "minifigures": 0, "other": 0}
+    type_counts = {"parts": 0, "minifigures": 0, "sets": 0, "other": 0}
     item_type_values = sorted({str((lot.get("item") or {}).get("type", "")) for lot in inventory})
     print(f"[BrickLink] inventory item types: {item_type_values}")
-    type_quantities = {"parts": 0, "minifigures": 0, "other": 0}
+    type_quantities = {"parts": 0, "minifigures": 0, "sets": 0, "other": 0}
     color_summary = {}
     color_name_lookup = {color["id"]: color["name"] for color in colors_in_stock}
     low_stock_lots = 0
@@ -131,7 +131,7 @@ def build_inventory_insights(inventory, colors_in_stock):
         if quantity <= 2:
             low_stock_lots += 1
 
-        bucket = "parts" if item_type == "P" else "minifigures" if item_type == "M" else "other"
+        bucket = "parts" if item_type == "P" else "minifigures" if item_type == "M" else "sets" if item_type == "S" else "other"
         type_counts[bucket] += 1
         type_quantities[bucket] += quantity
 
@@ -172,6 +172,7 @@ def build_inventory_insights(inventory, colors_in_stock):
         "inventoryBreakdown": {
             "parts": {"lots": type_counts["parts"], "quantity": type_quantities["parts"]},
             "minifigures": {"lots": type_counts["minifigures"], "quantity": type_quantities["minifigures"]},
+            "sets": {"lots": type_counts["sets"], "quantity": type_quantities["sets"]},
             "other": {"lots": type_counts["other"], "quantity": type_quantities["other"]},
         },
         "lowStockLots": low_stock_lots,
