@@ -113,8 +113,11 @@ def get_color_names(color_ids):
 def build_inventory_insights(inventory, colors_in_stock):
     """Build compact public-facing summaries from active inventory records."""
     type_counts = {"parts": 0, "minifigures": 0, "other": 0}
+    item_type_values = sorted({str((lot.get("item") or {}).get("type", "")) for lot in inventory})
+    print(f"[BrickLink] inventory item types: {item_type_values}")
     type_quantities = {"parts": 0, "minifigures": 0, "other": 0}
     color_summary = {}
+    color_name_lookup = {color["id"]: color["name"] for color in colors_in_stock}
     low_stock_lots = 0
     part_candidates, minifig_candidates = [], []
 
@@ -142,7 +145,7 @@ def build_inventory_insights(inventory, colors_in_stock):
                 "number": str(item["no"]),
                 "name": item.get("name") or str(item["no"]),
                 "colorId": color_id,
-                "colorName": next((c["name"] for c in colors_in_stock if c["id"] == color_id), ""),
+                "colorName": color_name_lookup.get(color_id, ""),
                 "quantity": quantity,
                 "imageUrl": f"https://img.bricklink.com/ItemImage/{item_type}N/{color_id}/{quote(str(item['no']), safe='')}.png",
             }
