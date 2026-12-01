@@ -7,228 +7,416 @@
     "uniqueLots": 1466,
     "totalItems": 11044,
     "feedbackReceived": 100,
-    "lastUpdated": "2026-11-30"
+    "lastUpdated": "2026-12-01"
   },
   "colorsInStock": [
     {
       "id": 1,
-      "name": "White"
+      "name": "White",
+      "imagePart": 3005,
+      "lots": 145,
+      "quantity": 1124
     },
     {
       "id": 2,
-      "name": "Tan"
+      "name": "Tan",
+      "imagePart": 3005,
+      "lots": 87,
+      "quantity": 513
     },
     {
       "id": 3,
-      "name": "Yellow"
+      "name": "Yellow",
+      "imagePart": 3005,
+      "lots": 54,
+      "quantity": 326
     },
     {
       "id": 4,
-      "name": "Orange"
+      "name": "Orange",
+      "imagePart": 3005,
+      "lots": 14,
+      "quantity": 148
     },
     {
       "id": 5,
-      "name": "Red"
+      "name": "Red",
+      "imagePart": 3005,
+      "lots": 131,
+      "quantity": 1015
     },
     {
       "id": 6,
-      "name": "Green"
+      "name": "Green",
+      "imagePart": 3005,
+      "lots": 49,
+      "quantity": 528
     },
     {
       "id": 7,
-      "name": "Blue"
+      "name": "Blue",
+      "imagePart": 3005,
+      "lots": 15,
+      "quantity": 74
     },
     {
       "id": 10,
-      "name": "Dark Gray"
+      "name": "Dark Gray",
+      "imagePart": 3005,
+      "lots": 1,
+      "quantity": 1
     },
     {
       "id": 11,
-      "name": "Black"
+      "name": "Black",
+      "imagePart": 3005,
+      "lots": 222,
+      "quantity": 1919
     },
     {
       "id": 12,
-      "name": "Trans-Clear"
+      "name": "Trans-Clear",
+      "imagePart": 3005,
+      "lots": 14,
+      "quantity": 110
     },
     {
       "id": 14,
-      "name": "Trans-Dark Blue"
+      "name": "Trans-Dark Blue",
+      "imagePart": 3005,
+      "lots": 3,
+      "quantity": 15
     },
     {
       "id": 15,
-      "name": "Trans-Light Blue"
+      "name": "Trans-Light Blue",
+      "imagePart": 3005,
+      "lots": 7,
+      "quantity": 39
     },
     {
       "id": 17,
-      "name": "Trans-Red"
+      "name": "Trans-Red",
+      "imagePart": 3005,
+      "lots": 6,
+      "quantity": 77
     },
     {
       "id": 19,
-      "name": "Trans-Yellow"
+      "name": "Trans-Yellow",
+      "imagePart": 3005,
+      "lots": 5,
+      "quantity": 42
     },
     {
       "id": 20,
-      "name": "Trans-Green"
+      "name": "Trans-Green",
+      "imagePart": 3005,
+      "lots": 1,
+      "quantity": 14
     },
     {
       "id": 28,
-      "name": "Nougat"
+      "name": "Nougat",
+      "imagePart": 3005,
+      "lots": 2,
+      "quantity": 2
     },
     {
       "id": 34,
-      "name": "Lime"
+      "name": "Lime",
+      "imagePart": 3005,
+      "lots": 23,
+      "quantity": 86
     },
     {
       "id": 36,
-      "name": "Bright Green"
+      "name": "Bright Green",
+      "imagePart": 3005,
+      "lots": 20,
+      "quantity": 56
     },
     {
       "id": 39,
-      "name": "Dark Turquoise"
+      "name": "Dark Turquoise",
+      "imagePart": 3005,
+      "lots": 17,
+      "quantity": 109
     },
     {
       "id": 47,
-      "name": "Dark Pink"
+      "name": "Dark Pink",
+      "imagePart": 3005,
+      "lots": 14,
+      "quantity": 112
     },
     {
       "id": 48,
-      "name": "Sand Green"
+      "name": "Sand Green",
+      "imagePart": 3005,
+      "lots": 9,
+      "quantity": 29
     },
     {
       "id": 50,
-      "name": "Trans-Dark Pink"
+      "name": "Trans-Dark Pink",
+      "imagePart": 3005,
+      "lots": 4,
+      "quantity": 7
     },
     {
       "id": 55,
-      "name": "Sand Blue"
+      "name": "Sand Blue",
+      "imagePart": 3005,
+      "lots": 12,
+      "quantity": 108
     },
     {
       "id": 59,
-      "name": "Dark Red"
+      "name": "Dark Red",
+      "imagePart": 3005,
+      "lots": 34,
+      "quantity": 121
     },
     {
       "id": 63,
-      "name": "Dark Blue"
+      "name": "Dark Blue",
+      "imagePart": 3005,
+      "lots": 16,
+      "quantity": 24
     },
     {
       "id": 68,
-      "name": "Dark Orange"
+      "name": "Dark Orange",
+      "imagePart": 3005,
+      "lots": 22,
+      "quantity": 373
     },
     {
       "id": 69,
-      "name": "Dark Tan"
+      "name": "Dark Tan",
+      "imagePart": 3005,
+      "lots": 19,
+      "quantity": 117
     },
     {
       "id": 71,
-      "name": "Magenta"
+      "name": "Magenta",
+      "imagePart": 3005,
+      "lots": 2,
+      "quantity": 5
     },
     {
       "id": 77,
-      "name": "Pearl Dark Gray"
+      "name": "Pearl Dark Gray",
+      "imagePart": 3005,
+      "lots": 4,
+      "quantity": 32
     },
     {
       "id": 80,
-      "name": "Dark Green"
+      "name": "Dark Green",
+      "imagePart": 3005,
+      "lots": 9,
+      "quantity": 50
     },
     {
       "id": 85,
-      "name": "Dark Bluish Gray"
+      "name": "Dark Bluish Gray",
+      "imagePart": 3005,
+      "lots": 108,
+      "quantity": 784
     },
     {
       "id": 86,
-      "name": "Light Bluish Gray"
+      "name": "Light Bluish Gray",
+      "imagePart": 3005,
+      "lots": 126,
+      "quantity": 804
     },
     {
       "id": 88,
-      "name": "Reddish Brown"
+      "name": "Reddish Brown",
+      "imagePart": 3005,
+      "lots": 48,
+      "quantity": 1276
     },
     {
       "id": 89,
-      "name": "Dark Purple"
+      "name": "Dark Purple",
+      "imagePart": 3005,
+      "lots": 3,
+      "quantity": 12
     },
     {
       "id": 90,
-      "name": "Light Nougat"
+      "name": "Light Nougat",
+      "imagePart": 3005,
+      "lots": 4,
+      "quantity": 4
     },
     {
       "id": 95,
-      "name": "Flat Silver"
+      "name": "Flat Silver",
+      "imagePart": 3001,
+      "lots": 8,
+      "quantity": 42
     },
     {
       "id": 98,
-      "name": "Trans-Orange"
+      "name": "Trans-Orange",
+      "imagePart": 3005,
+      "lots": 11,
+      "quantity": 81
     },
     {
       "id": 103,
-      "name": "Bright Light Yellow"
+      "name": "Bright Light Yellow",
+      "imagePart": 3005,
+      "lots": 8,
+      "quantity": 20
     },
     {
       "id": 104,
-      "name": "Bright Pink"
+      "name": "Bright Pink",
+      "imagePart": 3005,
+      "lots": 5,
+      "quantity": 25
     },
     {
       "id": 105,
-      "name": "Bright Light Blue"
+      "name": "Bright Light Blue",
+      "imagePart": 3005,
+      "lots": 2,
+      "quantity": 8
     },
     {
       "id": 108,
-      "name": "Trans-Bright Green"
+      "name": "Trans-Bright Green",
+      "imagePart": 3005,
+      "lots": 4,
+      "quantity": 38
     },
     {
       "id": 110,
-      "name": "Bright Light Orange"
+      "name": "Bright Light Orange",
+      "imagePart": 3005,
+      "lots": 29,
+      "quantity": 139
     },
     {
       "id": 115,
-      "name": "Pearl Gold"
+      "name": "Pearl Gold",
+      "imagePart": 3005,
+      "lots": 20,
+      "quantity": 97
     },
     {
       "id": 120,
-      "name": "Dark Brown"
+      "name": "Dark Brown",
+      "imagePart": 3005,
+      "lots": 4,
+      "quantity": 17
     },
     {
       "id": 150,
-      "name": "Medium Nougat"
+      "name": "Medium Nougat",
+      "imagePart": 3005,
+      "lots": 21,
+      "quantity": 146
     },
     {
       "id": 152,
-      "name": "Light Aqua"
+      "name": "Light Aqua",
+      "imagePart": 3005,
+      "lots": 4,
+      "quantity": 16
     },
     {
       "id": 153,
-      "name": "Dark Azure"
+      "name": "Dark Azure",
+      "imagePart": 3005,
+      "lots": 17,
+      "quantity": 91
     },
     {
       "id": 154,
-      "name": "Lavender"
+      "name": "Lavender",
+      "imagePart": 3005,
+      "lots": 1,
+      "quantity": 1
     },
     {
       "id": 156,
-      "name": "Medium Azure"
+      "name": "Medium Azure",
+      "imagePart": 3005,
+      "lots": 20,
+      "quantity": 87
     },
     {
       "id": 157,
-      "name": "Medium Lavender"
+      "name": "Medium Lavender",
+      "imagePart": 3005,
+      "lots": 2,
+      "quantity": 2
     },
     {
       "id": 167,
-      "name": "Reddish Orange"
+      "name": "Reddish Orange",
+      "imagePart": 3005,
+      "lots": 5,
+      "quantity": 29
     },
     {
       "id": 220,
-      "name": "Coral"
+      "name": "Coral",
+      "imagePart": 3005,
+      "lots": 1,
+      "quantity": 9
     },
     {
       "id": 236,
-      "name": "Neon Yellow"
+      "name": "Neon Yellow",
+      "imagePart": 3005,
+      "lots": 5,
+      "quantity": 21
     },
     {
       "id": 241,
-      "name": "Medium Tan"
+      "name": "Medium Tan",
+      "imagePart": 3001,
+      "lots": 2,
+      "quantity": 2
     },
     {
       "id": 251,
-      "name": "Trans-Black"
+      "name": "Trans-Black",
+      "imagePart": 3005,
+      "lots": 1,
+      "quantity": 1
+    }
+  ],
+  "inventoryBreakdown": {
+    "parts": {
+      "lots": 0,
+      "quantity": 0
+    },
+    "minifigures": {
+      "lots": 0,
+      "quantity": 0
+    },
+    "other": {
+      "lots": 1466,
+      "quantity": 11044
+    }
+  },
+  "lowStockLots": 611,
+  "featuredItems": [],
+  "statsHistory": [
+    {
+      "date": "2026-12-01",
+      "uniqueLots": 1466,
+      "totalItems": 11044
     }
   ]
 }
