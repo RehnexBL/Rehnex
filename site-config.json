@@ -398,20 +398,75 @@
   ],
   "inventoryBreakdown": {
     "parts": {
-      "lots": 0,
-      "quantity": 0
+      "lots": 1454,
+      "quantity": 10987
     },
     "minifigures": {
-      "lots": 0,
-      "quantity": 0
+      "lots": 5,
+      "quantity": 50
     },
     "other": {
-      "lots": 1466,
-      "quantity": 11044
+      "lots": 7,
+      "quantity": 7
     }
   },
   "lowStockLots": 611,
-  "featuredItems": [],
+  "featuredItems": [
+    {
+      "type": "P",
+      "number": "63868",
+      "name": "Plate, Modified 1 x 2 with Clip on End &#40;Horizontal Grip&#41;",
+      "colorId": 156,
+      "colorName": "Medium Azure",
+      "quantity": 6,
+      "imageUrl": "https://img.bricklink.com/ItemImage/PN/156/63868.png"
+    },
+    {
+      "type": "P",
+      "number": "78256",
+      "name": "Plate, Modified 1 x 2 with Clip on End &#40;Vertical Grip&#41;",
+      "colorId": 11,
+      "colorName": "Black",
+      "quantity": 2,
+      "imageUrl": "https://img.bricklink.com/ItemImage/PN/11/78256.png"
+    },
+    {
+      "type": "P",
+      "number": "3460",
+      "name": "Plate 1 x 8",
+      "colorId": 5,
+      "colorName": "Red",
+      "quantity": 11,
+      "imageUrl": "https://img.bricklink.com/ItemImage/PN/5/3460.png"
+    },
+    {
+      "type": "P",
+      "number": "23443",
+      "name": "Bar Holder with Handle",
+      "colorId": 6,
+      "colorName": "Green",
+      "quantity": 15,
+      "imageUrl": "https://img.bricklink.com/ItemImage/PN/6/23443.png"
+    },
+    {
+      "type": "M",
+      "number": "M*314",
+      "name": "M*314",
+      "colorId": 0,
+      "colorName": "",
+      "quantity": 1,
+      "imageUrl": "https://img.bricklink.com/ItemImage/MN/0/M%2A314.png"
+    },
+    {
+      "type": "M",
+      "number": "idea227",
+      "name": "Classic Space - Dark Turquoise with Air Tanks and Updated Helmet",
+      "colorId": 0,
+      "colorName": "",
+      "quantity": 24,
+      "imageUrl": "https://img.bricklink.com/ItemImage/MN/0/idea227.png"
+    }
+  ],
   "statsHistory": [
     {
       "date": "2026-12-01",
