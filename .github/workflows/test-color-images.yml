@@ -1,4 +1,4 @@
-name: Test BrickLink color images
+name: Test BrickLink color image fallbacks
 
 on:
   push:
@@ -21,80 +21,91 @@ jobs:
           python-version: "3.12"
       - name: Install image tools
         run: pip install requests pillow
-      - name: Test BrickLink 1x1 brick images for every stocked color
+      - name: Find first available image in 1x1, 2x2, 2x4 priority order
         run: |
           python - <<'PY'
           import csv, hashlib, io, json, os, time
-          from collections import defaultdict
           from PIL import Image, ImageDraw
           import requests
 
+          # BrickLink catalog part numbers: 3005 = 1x1, 3003 = 2x2, 3001 = 2x4.
+          candidates = [("1x1", "3005"), ("2x2", "3003"), ("2x4", "3001")]
           with open("site-config.json", encoding="utf-8") as f:
               colors = json.load(f)["colorsInStock"]
 
           os.makedirs("image-test", exist_ok=True)
           session = requests.Session()
           session.headers.update({"User-Agent": "Mozilla/5.0 Rehnex color image diagnostic"})
-          results, tiles, hashes = [], [], defaultdict(list)
+          rows, tiles = [], []
 
           for color in colors:
               cid, name = color["id"], color["name"]
-              url = f"https://img.bricklink.com/ItemImage/PN/{cid}/3005.png"
-              row = {"color_id": cid, "color": name, "url": url, "status": "", "content_type": "", "bytes": 0, "dimensions": "", "sha256": "", "error": ""}
-              try:
-                  response = session.get(url, timeout=25)
-                  row["status"] = response.status_code
-                  row["content_type"] = response.headers.get("Content-Type", "")
-                  row["bytes"] = len(response.content)
-                  response.raise_for_status()
-                  im = Image.open(io.BytesIO(response.content)).convert("RGBA")
-                  im.load()
-                  row["dimensions"] = f"{im.width}x{im.height}"
-                  digest = hashlib.sha256(response.content).hexdigest()
-                  row["sha256"] = digest
-                  hashes[digest].append(name)
+              selected = None
+              attempts = []
+              for size, part in candidates:
+                  url = f"https://img.bricklink.com/ItemImage/PN/{cid}/{part}.png"
+                  try:
+                      response = session.get(url, timeout=25)
+                      response.raise_for_status()
+                      im = Image.open(io.BytesIO(response.content)).convert("RGBA")
+                      im.load()
+                      if im.width < 10 or im.height < 10:
+                          raise ValueError(f"Image too small: {im.width}x{im.height}")
+                      selected = (size, part, url, response.content, im)
+                      attempts.append(f"{size}:OK")
+                      break
+                  except Exception as e:
+                      attempts.append(f"{size}:FAIL ({str(e)[:100]})")
+                  time.sleep(0.1)
+
+              row = {
+                  "color_id": cid, "color": name,
+                  "selected_size": selected[0] if selected else "",
+                  "part_number": selected[1] if selected else "",
+                  "url": selected[2] if selected else "",
+                  "dimensions": f"{selected[4].width}x{selected[4].height}" if selected else "",
+                  "sha256": hashlib.sha256(selected[3]).hexdigest() if selected else "",
+                  "attempts": " | ".join(attempts),
+                  "result": "FOUND" if selected else "NO IMAGE"
+              }
+              rows.append(row)
+
+              if selected:
+                  size, part, url, raw, im = selected
+                  with open(f"image-test/{cid}-{part}.png", "wb") as out:
+                      out.write(raw)
                   im.thumbnail((130, 110))
-                  tile = Image.new("RGB", (170, 150), "white")
-                  tile.paste(im, ((170-im.width)//2, 4), im if im.mode == "RGBA" else None)
+                  tile = Image.new("RGB", (180, 150), "white")
+                  tile.paste(im, ((180-im.width)//2, 3), im)
                   draw = ImageDraw.Draw(tile)
-                  draw.text((6, 118), f"{name} (ID {cid})", fill="black")
+                  draw.text((5, 116), f"{name} (ID {cid})", fill="black")
+                  draw.text((5, 132), f"{size} / {part}", fill="#333333")
                   tiles.append(tile)
-                  with open(f"image-test/{cid}.png", "wb") as out:
-                      out.write(response.content)
-                  row["error"] = ""
-              except Exception as e:
-                  row["error"] = str(e)[:300]
-                  print(f"FAIL {name} ({cid}): {row['error']}")
-              results.append(row)
-              print(f"{name} ({cid}): HTTP {row['status']} | {row['content_type']} | {row['bytes']} bytes | {row['dimensions']}")
-              time.sleep(0.15)
+              print(f"{name} ({cid}): {row['selected_size'] or 'NO IMAGE'} {row['part_number']}")
 
           with open("image-test/results.csv", "w", newline="", encoding="utf-8") as f:
-              writer = csv.DictWriter(f, fieldnames=results[0].keys())
+              writer = csv.DictWriter(f, fieldnames=rows[0].keys())
               writer.writeheader()
-              writer.writerows(results)
+              writer.writerows(rows)
 
           if tiles:
               cols = 5
-              rows = (len(tiles) + cols - 1) // cols
-              sheet = Image.new("RGB", (cols*170, rows*150), "#dddddd")
+              rows_count = (len(tiles) + cols - 1) // cols
+              sheet = Image.new("RGB", (cols*180, rows_count*150), "#dddddd")
               for i, tile in enumerate(tiles):
-                  sheet.paste(tile, ((i % cols)*170, (i // cols)*150))
+                  sheet.paste(tile, ((i % cols)*180, (i // cols)*150))
               sheet.save("image-test/contact-sheet.jpg", quality=92)
 
-          valid = [r for r in results if r["dimensions"]]
-          print(f"\nSUMMARY: {len(valid)}/{len(colors)} images decoded successfully.")
-          print("Identical image files shared by multiple colors:")
-          for digest, names in hashes.items():
-              if len(names) > 1:
-                  print(f"  {len(names)} colors: {', '.join(names)}")
-          print("Review contact-sheet.jpg and results.csv; HTTP 200 alone is not treated as proof of a correct color image.")
+          from collections import Counter
+          counts = Counter(r["selected_size"] or "NO IMAGE" for r in rows)
+          print("\nFINAL COVERAGE:")
+          for key in ["1x1", "2x2", "2x4", "NO IMAGE"]:
+              print(f"{key}: {counts[key]}")
+          print(f"TOTAL COLORS: {len(rows)}")
           PY
       - name: Upload diagnostic results
         uses: actions/upload-artifact@v4
         with:
-          name: bricklink-color-image-test
+          name: bricklink-color-image-fallback-test
           path: image-test/
           if-no-files-found: error
-
-# Diagnostic workflow trigger confirmation.
