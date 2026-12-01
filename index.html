@@ -141,6 +141,33 @@
     @media(max-width:760px){.nav-links{display:none}.social-grid,.utility-grid{grid-template-columns:1fr}.heading-row{display:block}.heading-copy{margin-top:12px}}
     @media(max-width:560px){.page-width{padding-inline:16px}.hero{padding:32px 0 24px}.actions{flex-direction:column}.button{width:100%}.visual{padding:12px}.shop-grid,.fields{grid-template-columns:1fr}.color-card{grid-column:auto;grid-row:auto}.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}.accordion-inner{padding-left:16px}.carousel{padding-inline:32px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+    /* Rehnex live inventory additions — matched to the existing palette */
+    .inventory-insights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+    .insight-card{padding:14px;border:1px solid var(--line);border-radius:15px;background:#fff}
+    .insight-label{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+    .insight-value{margin-top:4px;font-size:22px;font-weight:800;letter-spacing:-.04em;color:var(--blue)}
+    .insight-sub{margin-top:2px;font-size:11px;color:var(--muted)}
+    .discovery-block{margin-top:30px}
+    .discovery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .discovery-card{display:flex;align-items:center;gap:13px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+    .discovery-card:hover{transform:translateY(-2px);border-color:#b9dce5;box-shadow:0 10px 22px rgba(16,24,40,.06)}
+    .discovery-image{width:72px;height:72px;flex:none;object-fit:contain;border-radius:12px;background:#f6f8fb}
+    .discovery-name{font-size:13px;font-weight:800;line-height:1.3;color:var(--ink)}
+    .discovery-meta{margin-top:4px;font-size:11px;color:var(--muted)}
+    .color-explorer{margin-top:32px;padding-top:26px;border-top:1px solid var(--line)}
+    .color-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0}
+    .color-tools input{max-width:280px}
+    .color-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+    .color-tile{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:10px 7px;border:1px solid var(--line);border-radius:13px;background:#fff;text-decoration:none;text-align:center;transition:transform .18s,border-color .18s,box-shadow .18s}
+    .color-tile:hover{transform:translateY(-2px);border-color:#b9dce5;box-shadow:0 8px 18px rgba(16,24,40,.06)}
+    .color-tile img{width:58px;height:58px;object-fit:contain}
+    .color-name{font-size:11px;font-weight:700;line-height:1.25}
+    .color-count{font-size:10px;color:var(--muted)}
+    .inventory-note{margin-top:10px;font-size:11px;color:var(--muted)}
+    @media(max-width:950px){.inventory-insights{grid-template-columns:repeat(2,1fr)}.discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.color-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+    @media(max-width:560px){.inventory-insights{grid-template-columns:repeat(2,1fr)}.discovery-grid{grid-template-columns:1fr}.color-tools{align-items:stretch;flex-direction:column}.color-tools input{max-width:none}.color-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
   </style>
   <script src="//cache.bricklink.info/vendor/iframeResizer.contentWindow.3.5.3.min.js"></script>
   <script src="/_sdk/935a53bc2e11fb8d.data_sdk.js" type="text/javascript" integrity="sha512-qr2oyPnEys1WebcOABaRh6hG77r5PWpqeWW6JTKbRJqly/INsfBi31CVNlTmHqjgeLpkVmmHZJUdxSx/32tOFQ=="></script>
@@ -236,6 +263,22 @@
        </div>
       </div>
      </div>
+
+       <div class="inventory-insights" aria-label="Inventory breakdown">
+        <div class="insight-card"><div class="insight-label">Part Lots</div><div class="insight-value" id="insight-parts">—</div><div class="insight-sub" id="insight-parts-qty">Loading inventory</div></div>
+        <div class="insight-card"><div class="insight-label">Minifigure Lots</div><div class="insight-value" id="insight-minifigs">—</div><div class="insight-sub" id="insight-minifigs-qty">Loading inventory</div></div>
+        <div class="insight-card"><div class="insight-label">Other Lots</div><div class="insight-value" id="insight-other">—</div><div class="insight-sub" id="insight-other-qty">Loading inventory</div></div>
+        <div class="insight-card"><div class="insight-label">Low Stock</div><div class="insight-value" id="insight-low-stock">—</div><div class="insight-sub">Lots with 2 or fewer available</div></div>
+       </div>
+       <div class="discovery-block">
+        <div class="heading-row"><div><span class="eyebrow" style="color:var(--blue);font-size:11px;font-weight:800">DAILY DISCOVERIES</span><h3 class="section-title" style="font-size:21px">A few finds from the shelves.</h3></div><p class="heading-copy" style="font-size:12px">Fresh selections rotate automatically each day.</p></div>
+        <div id="daily-featured" class="discovery-grid"><div class="inventory-note">Loading today's finds…</div></div>
+       </div>
+       <div class="color-explorer" id="color-explorer">
+        <div class="heading-row"><div><span class="eyebrow" style="color:var(--blue);font-size:11px;font-weight:800">EXPLORE THE INVENTORY</span><h3 class="section-title" style="font-size:21px">Browse parts by color.</h3></div><p class="heading-copy" style="font-size:12px">Choose a color to see Rehnex inventory in that shade.</p></div>
+        <div class="color-tools"><span id="color-result-count" class="inventory-note">Loading in-stock colors…</span><input id="color-search" type="search" placeholder="Search colors…" aria-label="Search in-stock colors"></div>
+        <div id="color-grid" class="color-grid"></div>
+       </div>
     </section>
     <section id="information" class="section">
      <div class="page-width">
@@ -626,36 +669,68 @@
   const day=Math.floor((today-start)/86400000);
   document.getElementById("fact-text").textContent=facts[(day-1+facts.length)%facts.length];
   calculate();showReview(0);lucide.createIcons();
-  // ---------- Load live stats + in-stock colors from site-config.json ----------
-  // site-config.json is rewritten daily by update_stats.py via the GitHub Action;
-  // this just reads whatever numbers/colors are currently in it.
-  fetch('site-config.json?_=' + Date.now())
-    .then(res => res.json())
-    .then(cfg => {
-      if (cfg.stats) {
-        const lots = document.getElementById('stat-lots');
-        const items = document.getElementById('stat-items');
-        const feedback = document.getElementById('stat-feedback');
-        if (lots) lots.textContent = (cfg.stats.uniqueLots ?? '—').toLocaleString ? cfg.stats.uniqueLots.toLocaleString() : cfg.stats.uniqueLots;
-        if (items) items.textContent = (cfg.stats.totalItems ?? '—').toLocaleString ? cfg.stats.totalItems.toLocaleString() : cfg.stats.totalItems;
-        if (feedback) feedback.textContent = (cfg.stats.feedbackReceived ?? '—').toLocaleString ? cfg.stats.feedbackReceived.toLocaleString() : cfg.stats.feedbackReceived;
+  // ---------- Load automated BrickLink inventory insights ----------
+  function formatNumber(value){return Number(value||0).toLocaleString();}
+  function colorShopUrl(colorId){
+    return "https://store.bricklink.com/Rehnex#/shop?o=%7B%22itemType%22:%22P%22,%22colorID%22:"+encodeURIComponent(colorId)+"%7D";
+  }
+  function renderColorExplorer(colors){
+    const grid=document.getElementById("color-grid"),search=document.getElementById("color-search"),count=document.getElementById("color-result-count");
+    if(!grid||!Array.isArray(colors))return;
+    function draw(){
+      const term=(search.value||"").trim().toLowerCase(),visible=colors.filter(color=>color.name.toLowerCase().includes(term));
+      count.textContent=visible.length+" of "+colors.length+" in-stock colors";grid.replaceChildren();
+      visible.forEach(color=>{
+        const link=document.createElement("a");link.className="color-tile";link.href=colorShopUrl(color.id);link.target="_blank";link.rel="noopener noreferrer";
+        link.setAttribute("aria-label","Browse "+color.name+" parts on BrickLink");
+        const img=document.createElement("img");img.loading="lazy";img.src="https://img.bricklink.com/ItemImage/PN/"+color.id+"/"+(color.imagePart||3005)+".png";img.alt=color.name+" LEGO brick";
+        img.onerror=()=>{img.style.visibility="hidden";};
+        const name=document.createElement("span");name.className="color-name";name.textContent=color.name;
+        const meta=document.createElement("span");meta.className="color-count";meta.textContent=formatNumber(color.lots)+" lots · "+formatNumber(color.quantity)+" pcs";
+        link.append(img,name,meta);grid.appendChild(link);
+      });
+    }
+    search.addEventListener("input",draw);draw();
+  }
+  function renderFeatured(items){
+    const grid=document.getElementById("daily-featured");if(!grid)return;grid.replaceChildren();
+    if(!Array.isArray(items)||!items.length){grid.textContent="Daily discoveries will appear after the next inventory refresh.";return;}
+    items.forEach(item=>{
+      const link=document.createElement("a");link.className="discovery-card";link.href=colorShopUrl(item.colorId);link.target="_blank";link.rel="noopener noreferrer";
+      const img=document.createElement("img");img.className="discovery-image";img.loading="lazy";img.src=item.imageUrl;img.alt=item.name;img.onerror=()=>{img.style.visibility="hidden";};
+      const info=document.createElement("div"),name=document.createElement("div"),meta=document.createElement("div");
+      name.className="discovery-name";name.textContent=item.name;meta.className="discovery-meta";
+      meta.textContent=(item.type==="M"?"Minifigure":"Part")+" · "+(item.colorName||"LEGO color")+" · "+formatNumber(item.quantity)+" available";
+      info.append(name,meta);link.append(img,info);grid.appendChild(link);
+    });
+  }
+  fetch("site-config.json?_="+Date.now())
+    .then(res=>{if(!res.ok)throw new Error("Could not load store data");return res.json();})
+    .then(cfg=>{
+      if(cfg.stats){
+        document.getElementById("stat-lots").textContent=formatNumber(cfg.stats.uniqueLots);
+        document.getElementById("stat-items").textContent=formatNumber(cfg.stats.totalItems);
+        document.getElementById("stat-feedback").textContent=formatNumber(cfg.stats.feedbackReceived);
       }
-      const colorSelect = document.getElementById('color-select');
-      if (colorSelect && cfg.colorsInStock && cfg.colorsInStock.length) {
-        cfg.colorsInStock
-          .slice()
-          .sort((a, b) => a.name.localeCompare(b.name))
-          .forEach(c => {
-            const opt = document.createElement('option');
-            opt.value = c.id;
-            opt.textContent = c.name;
-            colorSelect.appendChild(opt);
-          });
+      const breakdown=cfg.inventoryBreakdown||{};
+      [["parts","parts"],["minifigures","minifigs"],["other","other"]].forEach(([key,id])=>{
+        const item=breakdown[key]||{};document.getElementById("insight-"+id).textContent=formatNumber(item.lots);
+        document.getElementById("insight-"+id+"-qty").textContent=formatNumber(item.quantity)+" pieces in stock";
+      });
+      document.getElementById("insight-low-stock").textContent=formatNumber(cfg.lowStockLots);
+      renderFeatured(cfg.featuredItems||[]);renderColorExplorer(cfg.colorsInStock||[]);
+      const colorSelect=document.getElementById("color-select");
+      if(colorSelect&&Array.isArray(cfg.colorsInStock)){
+        cfg.colorsInStock.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(color=>{
+          const option=document.createElement("option");option.value=color.id;option.textContent=color.name;colorSelect.appendChild(option);
+        });
       }
     })
-    .catch(() => {
-      // site-config.json missing or unreachable — leave the "—" placeholders as-is.
+    .catch(()=>{
+      document.getElementById("daily-featured").textContent="Inventory highlights are temporarily unavailable.";
+      document.getElementById("color-result-count").textContent="In-stock colors are temporarily unavailable.";
     });
+
 </script>
  
 </body></html>
