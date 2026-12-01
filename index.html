@@ -265,7 +265,7 @@
      </div>
 
        <div class="inventory-insights" aria-label="Inventory breakdown">
-        <div class="insight-card"><div class="insight-label">Part Lots</div><div class="insight-value" id="insight-parts">—</div><div class="insight-sub" id="insight-parts-qty">Loading inventory</div></div>
+        <div class="insight-card"><div class="insight-label">Parts & Minifig Parts</div><div class="insight-value" id="insight-parts">—</div><div class="insight-sub" id="insight-parts-qty">Loading inventory</div></div>
         <div class="insight-card"><div class="insight-label">Minifigure Lots</div><div class="insight-value" id="insight-minifigs">—</div><div class="insight-sub" id="insight-minifigs-qty">Loading inventory</div></div>
         <div class="insight-card"><div class="insight-label">Other Lots</div><div class="insight-value" id="insight-other">—</div><div class="insight-sub" id="insight-other-qty">Loading inventory</div></div>
         <div class="insight-card"><div class="insight-label">Low Stock</div><div class="insight-value" id="insight-low-stock">—</div><div class="insight-sub">Lots with 2 or fewer available</div></div>
@@ -672,8 +672,8 @@
   calculate();showReview(0);lucide.createIcons();
   // ---------- Load automated BrickLink inventory insights ----------
   function formatNumber(value){return Number(value||0).toLocaleString();}
-  function colorShopUrl(colorId){
-    return "https://store.bricklink.com/Rehnex#/shop?o=%7B%22itemType%22:%22P%22,%22colorID%22:"+encodeURIComponent(colorId)+"%7D";
+  function colorShopUrl(colorId,itemType="P"){
+    return "https://store.bricklink.com/Rehnex#/shop?o=%7B%22itemType%22:%22"+encodeURIComponent(itemType)+"%22,%22colorID%22:"+encodeURIComponent(colorId)+"%7D";
   }
   function renderColorExplorer(colors){
     const grid=document.getElementById("color-grid"),search=document.getElementById("color-search"),count=document.getElementById("color-result-count");
@@ -697,7 +697,7 @@
     const grid=document.getElementById("daily-featured");if(!grid)return;grid.replaceChildren();
     if(!Array.isArray(items)||!items.length){grid.textContent="Daily discoveries will appear after the next inventory refresh.";return;}
     items.forEach(item=>{
-      const link=document.createElement("a");link.className="discovery-card";link.href=colorShopUrl(item.colorId);link.target="_blank";link.rel="noopener noreferrer";
+      const link=document.createElement("a");link.className="discovery-card";link.href=colorShopUrl(item.colorId,item.type);link.target="_blank";link.rel="noopener noreferrer";
       const img=document.createElement("img");img.className="discovery-image";img.loading="lazy";img.src=item.imageUrl;img.alt=item.name;img.onerror=()=>{img.style.visibility="hidden";};
       const info=document.createElement("div"),name=document.createElement("div"),meta=document.createElement("div");
       name.className="discovery-name";name.textContent=item.name;meta.className="discovery-meta";
